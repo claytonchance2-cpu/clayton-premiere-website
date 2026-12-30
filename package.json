@@ -1,15 +1,15 @@
 {
   "name": "clayton-premiere",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "Clayton Premiere quote and Stripe test-invoice workflow",
-  "main": "start.js",
+  "description": "Clayton Premiere quote and staging payment workflow",
+  "main": "server.js",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "start": "node start.js",
-    "check": "node --check start.js && node --check server.js"
+    "start": "node server.js",
+    "check": "node --check server.js"
   },
   "dependencies": {
     "express": "^4.21.2",

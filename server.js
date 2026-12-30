@@ -42,6 +42,25 @@ app.post('/api/stripe/webhook',express.raw({type:'application/json',limit:'1mb'}
  }catch(e){if(c){try{await c.query('ROLLBACK');}catch{}}console.error('Webhook processing failed:',e.message);res.status(500).send('Webhook failed; Stripe may retry.');}
  finally{if(c)c.release();}
 });
+// Only the public site and the staging site may submit quote requests cross-origin.
+const allowedQuoteOrigins=[process.env.PUBLIC_BASE_URL,process.env.PUBLIC_SITE_URL]
+ .filter(Boolean)
+ .map(value=>{try{return new URL(value).origin;}catch{return null;}})
+ .filter(Boolean);
+function quoteCors(req,res,next){
+ const origin=req.get('origin');
+ if(origin&&!allowedQuoteOrigins.includes(origin))return res.status(403).json({error:'This website is not allowed to submit quote requests.'});
+ if(origin){
+  res.setHeader('Access-Control-Allow-Origin',origin);
+  res.setHeader('Vary','Origin');
+  res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers','Content-Type');
+  res.setHeader('Access-Control-Max-Age','600');
+ }
+ if(req.method==='OPTIONS')return res.sendStatus(204);
+ next();
+}
+app.use('/api/quotes',quoteCors);
 app.use(express.json({limit:'200kb'}));
 app.get('/api/health',async(_req,res)=>{try{await ensureDb();await pool.query('SELECT 1');res.json({ok:true,database:'connected',stripeTestModeConfigured:!!stripe});}catch(e){console.error('Health check:',e.message);res.status(503).json({ok:false,database:'not ready'});}});
 app.post('/api/quotes',async(req,res)=>{

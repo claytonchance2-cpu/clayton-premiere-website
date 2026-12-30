@@ -8,7 +8,9 @@ const payloads = [
   ['deploy/index.html.gz', 'index.html']
 ];
 for (const [source, target] of payloads) {
-  const compressed = fs.readFileSync(path.join(__dirname, source));
-  fs.writeFileSync(path.join(__dirname, target), zlib.gunzipSync(compressed), { mode: 0o600 });
+  const payload = fs.readFileSync(path.join(__dirname, source));
+  const isGzip = payload.length > 2 && payload[0] === 0x1f && payload[1] === 0x8b;
+  const contents = isGzip ? zlib.gunzipSync(payload) : payload;
+  fs.writeFileSync(path.join(__dirname, target), contents, { mode: 0o600 });
 }
 require('./server.js');

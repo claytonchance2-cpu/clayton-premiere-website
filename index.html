@@ -260,8 +260,8 @@ footer{border-top:1px solid rgba(201,169,110,.35)}
 <label>Preferred appointment window<select name="window"><option>Any available time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
 <label>Furniture brand (if known)<input name="brand" placeholder="e.g. IKEA, Wayfair, etc."></label>
 <label class="wide">Project details<textarea name="details" required placeholder="List the furniture items, brands or links, access details and anything else we should know."></textarea></label>
-<div class="wide"><p class="fine">Photos are not uploaded through this form yet. Include product links in the project details or email photos separately after submitting your request.</p></div>
-<div class="wide"><button class="btn" type="submit">Submit quote request</button><p class="fine">Your request is sent securely for review. Your preferred date is a request, not a confirmed appointment. Photos can be emailed separately after submitting.</p><div class="form-status" id="quoteStatus" aria-live="polite"></div></div>
+<div class="wide"><p class="fine">Photos are not uploaded through this form yet. You can include product links and item details in the project description.</p></div>
+<div class="wide"><button class="btn" type="submit">Submit quote request</button><p class="fine">Your request is submitted directly to Clayton Première for review. Your preferred date is a request, not a confirmed appointment.</p><div class="form-status" id="quoteStatus" aria-live="polite"></div></div>
 </form>
 </div></section>
 </main>
@@ -304,10 +304,10 @@ document.getElementById('quoteForm').addEventListener('submit',async function(e)
  button.disabled=true;status.textContent='Submitting your quote request…';
  const payload=Object.fromEntries(new FormData(form).entries());delete payload.photos;
  try{
-  const response=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const response=await fetch('https://clayton-premiere-staging-snca.onrender.com/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const result=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(result.error||'Your request could not be submitted.');
-  status.textContent='Thank you. Your quote request #'+result.quoteNumber+' has been received. We will review it and contact you. Your requested date is not confirmed yet.';
+  status.textContent='Thank you. Your quote request #'+result.quoteNumber+' has been received by Clayton Première. We will review your project and contact you. Your requested date is not confirmed yet.';
   form.reset();
  }catch(err){status.textContent=err.message+' You may also call 443-893-1777.';}
  finally{button.disabled=false;}

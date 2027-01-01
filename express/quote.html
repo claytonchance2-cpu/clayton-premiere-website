@@ -18,13 +18,14 @@ form{display:grid;gap:13px}label{display:block;font-size:12px;font-weight:800;ma
 footer{background:#0b0c0f;color:#c4c6cb;padding:25px 0;font-size:12px}footer .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}footer strong{color:#fff;font:800 12px Manrope}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:650px){.nav-cta{display:none}.panel{padding:19px}.row{grid-template-columns:1fr}.selected{align-items:flex-start;flex-direction:column}.selected .price{font-size:22px}main{padding:38px 0 55px}}
+.quick-contact{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px;font-weight:700}.quick-contact a{color:#5a4a30;text-decoration:underline;text-underline-offset:3px}@media(max-width:600px){.quick-contact{flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">CLAYTON'S EXPRESS<small>FURNITURE ASSEMBLY</small></a><nav class="links"><a href="index.html#packages">Packages</a><a href="quote.html">Request a Quote</a></nav><a class="nav-cta" href="index.html">BACK TO HOME</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">CLAYTON'S EXPRESS<small>FURNITURE ASSEMBLY</small></a><nav class="links"><a href="index.html#packages">Packages</a><a href="index.html#contact">Service Area & Contact</a></nav><a class="nav-cta" href="index.html">BACK TO HOME</a></div></header>
 <main>
 <div class="wrap">
-<div class="intro"><div class="eyebrow">Start here</div><h1>Request a Quote</h1><p>Choose your setup and tell us a little about your project. We'll review your request and contact you.</p></div>
+<div class="intro"><div class="eyebrow">Serving Baltimore County & Surrounding Areas</div><h1>Request a Quote</h1><p>Choose your setup and tell us a little about your project. We'll review your request and contact you.</p><div class="quick-contact"><a href="tel:+14438917777">Call 443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a></div></div>
 <section class="panel" aria-label="Quote request form">
 <div class="selected"><div><small>YOUR SELECTED PACKAGE</small><strong id="packageName">Choose a package below</strong></div><div class="price" id="packagePrice">$0</div></div>
 <form id="quoteForm">
@@ -43,7 +44,7 @@ footer{background:#0b0c0f;color:#c4c6cb;padding:25px 0;font-size:12px}footer .fo
 <div style="text-align:center"><a class="back" href="index.html">← Back to home</a></div>
 </div>
 </main>
-<footer><div class="wrap foot"><strong>CLAYTON'S EXPRESS FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><span>© <span id="year"></span> Clayton's Express</span></div></footer>
+<footer><div class="wrap foot"><strong>CLAYTON'S EXPRESS FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a><span>Baltimore County & Surrounding Areas</span><span>© <span id="year"></span> Clayton's Express</span></div></footer>
 <script>
 const packages={
  one:{name:'Single-Room Setup',price:'$449'},

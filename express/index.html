@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:10;background:#0c0d10;color:white;border-bo
 <div class="form-row"><div><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div><div><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
 <div><label for="address">Project address *</label><input id="address" name="address" autocomplete="street-address" required></div>
 <div class="form-row"><div><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div><div><label for="zip">ZIP code *</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></div></div>
-<div><label for="date">Preferred service date</label><input id="date" name="date" type="date"></div>
+<div class="form-row"><div><label for="date">Preferred service date</label><input id="date" name="date" type="date"></div><div><label for="time">Preferred service time</label><input id="time" name="time" type="time"></div></div>
 <div><label for="details">Tell us which rooms and what furniture needs assembly *</label><textarea id="details" name="details" placeholder="Example: Primary bedroom with bed, dresser, and nightstands; living room with TV stand and sectional..." required></textarea></div>
 <button class="cart-action" id="sendRequest" type="submit">SEND MY QUOTE REQUEST →</button>
 <div class="fine">This sends a quote request for review. No payment is taken and no appointment is confirmed until Clayton's Express contacts you. Do not enter payment card details.</div>
@@ -93,6 +93,7 @@ document.getElementById('checkout').addEventListener('submit',async e=>{
   city:fd.get('city'),
   zip_code:fd.get('zip'),
   preferred_service_date:fd.get('date')||'Not specified',
+  preferred_service_time:fd.get('time')||'Not specified',
   rooms_and_furniture:fd.get('details'),
   notice:'Quote request only. Final scope, price, and appointment date must be confirmed.'
  };

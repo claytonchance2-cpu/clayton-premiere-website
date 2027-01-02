@@ -175,11 +175,17 @@ async function initializeDatabase() {
       preferred_service_date DATE,
       preferred_service_time VARCHAR(40),
       rooms_and_furniture TEXT NOT NULL,
+      terms_accepted BOOLEAN NOT NULL DEFAULT FALSE,
+      terms_accepted_at TIMESTAMPTZ,
+      terms_version VARCHAR(30),
       status VARCHAR(20) NOT NULL DEFAULT 'new',
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN NOT NULL DEFAULT FALSE");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMPTZ");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_version VARCHAR(30)");
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_created_at_idx ON quote_requests (created_at DESC)");
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_status_idx ON quote_requests (status)");
   await pool.query(`
@@ -231,6 +237,9 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
     const preferredTime = clean(req.body.time, 40);
     const details = clean(req.body.details, 4000);
 
+    if (req.body?.termsAccepted !== true) {
+      return res.status(400).json({ error: "Please review and accept the service policies before submitting your quote request." });
+    }
     if (!name || !phone || !validEmail(email) || !pack || !address || !city || !/^\d{5}$/.test(zip) || !details) {
       return res.status(400).json({ error: "Please complete all required fields with valid contact information." });
     }
@@ -241,10 +250,11 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
     const inserted = await pool.query(
       `INSERT INTO quote_requests
        (customer_name, phone, email, package_code, package_name, package_price,
-        project_address, city, zip_code, preferred_service_date, preferred_service_time, rooms_and_furniture)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+        project_address, city, zip_code, preferred_service_date, preferred_service_time, rooms_and_furniture,
+        terms_accepted, terms_accepted_at, terms_version)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,NOW(),$14)
        RETURNING id, created_at`,
-      [name, phone, email, packageCode, pack.name, pack.price, address, city, zip, preferredDate, preferredTime || null, details]
+      [name, phone, email, packageCode, pack.name, pack.price, address, city, zip, preferredDate, preferredTime || null, details, true, "2027-01-01"]
     );
     const row = inserted.rows[0];
     const year = new Date(row.created_at).getFullYear();
@@ -379,7 +389,7 @@ app.get("/api/admin/requests", requireOwner, async (req, res) => {
     const result = await pool.query(
       `SELECT id, request_number, customer_name, phone, email, package_code, package_name,
               package_price, project_address, city, zip_code, preferred_service_date,
-              preferred_service_time, rooms_and_furniture, status, created_at, updated_at
+              preferred_service_time, rooms_and_furniture, terms_accepted, terms_accepted_at, terms_version, status, created_at, updated_at
        FROM quote_requests ${where}
        ORDER BY created_at DESC
        LIMIT 300`,

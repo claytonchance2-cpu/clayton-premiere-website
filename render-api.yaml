@@ -21,7 +21,7 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: ADMIN_PASSWORD
-        sync: false
+        generateValue: true
 
 databases:
   - name: claytons-express-requests

@@ -29,7 +29,7 @@ footer{background:#0b0c0f;color:#c4c6cb;padding:25px 0;font-size:12px}footer .fo
 <section class="panel" aria-label="Quote request form">
 <div class="selected"><div><small>YOUR SELECTED PACKAGE</small><strong id="packageName">Choose a package below</strong></div><div class="price" id="packagePrice">$0</div></div>
 <form id="quoteForm">
-<div><label for="package">Select a package *</label><select id="package" name="package" required><option value="">Choose a package</option><option value="one">Single-Room Setup — $449</option><option value="two">Two-Room Setup — $749</option><option value="three">Three-Room Setup — $1,049</option><option value="house">Whole-Home Setup — $2,499+</option></select></div>
+<div><label for="package">Select a package *</label><select id="package" name="package" required><option value="">Choose a package</option><option value="one">Single-Room Setup — $435.99</option><option value="two">Two-Room Setup — $685.99</option><option value="three">Three-Room Setup — $1,500</option><option value="house">Whole-Home Setup — $2,800</option></select></div>
 <div><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required></div>
 <div class="row"><div><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div><div><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
 <div><label for="address">Project address *</label><input id="address" name="address" autocomplete="street-address" required></div>
@@ -47,10 +47,10 @@ footer{background:#0b0c0f;color:#c4c6cb;padding:25px 0;font-size:12px}footer .fo
 <footer><div class="wrap foot"><strong>CLAYTON'S EXPRESS FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a><span>Baltimore County & Surrounding Areas</span><span>© <span id="year"></span> Clayton's Express</span></div></footer>
 <script>
 const packages={
- one:{name:'Single-Room Setup',price:'$449'},
- two:{name:'Two-Room Setup',price:'$749'},
- three:{name:'Three-Room Setup',price:'$1,049'},
- house:{name:'Whole-Home Setup',price:'$2,499+'}
+ one:{name:'Single-Room Setup',price:'$435.99'},
+ two:{name:'Two-Room Setup',price:'$685.99'},
+ three:{name:'Three-Room Setup',price:'$1,500'},
+ house:{name:'Whole-Home Setup',price:'$2,800'}
 };
 const packageSelect=document.getElementById('package');
 const packageName=document.getElementById('packageName');

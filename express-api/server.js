@@ -1,6 +1,6 @@
 import express from "express";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import pg from "pg";
 import crypto from "node:crypto";
 import path from "node:path";
@@ -265,11 +265,11 @@ app.get("/api/admin/summary", requireOwner, async (_req, res) => {
     const result = await pool.query(`
       SELECT
         COUNT(*)::int AS total,
-        COUNT(*) FILTER (WHERE status = 'new')::int AS new,
-        COUNT(*) FILTER (WHERE status = 'reviewing')::int AS reviewing,
-        COUNT(*) FILTER (WHERE status = 'quoted')::int AS quoted,
-        COUNT(*) FILTER (WHERE status = 'scheduled')::int AS scheduled,
-        COUNT(*) FILTER (WHERE status = 'completed')::int AS completed,
+        COUNT(*) FILTER (WHERE status = 'new')::int AS "new",
+        COUNT(*) FILTER (WHERE status = 'reviewing')::int AS "reviewing",
+        COUNT(*) FILTER (WHERE status = 'quoted')::int AS "quoted",
+        COUNT(*) FILTER (WHERE status = 'scheduled')::int AS "scheduled",
+        COUNT(*) FILTER (WHERE status = 'completed')::int AS "completed",
         COUNT(*) FILTER (WHERE created_at >= date_trunc('day', NOW()))::int AS today
       FROM quote_requests
     `);

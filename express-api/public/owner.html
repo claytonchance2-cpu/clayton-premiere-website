@@ -79,6 +79,7 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
       <div class="detail" id="detail"><div class="empty">Choose a request from the list to see customer details.</div></div>
     </section>
   </div>
+  </div>
   <div id="reviewsView" class="dashboard-view">
     <div class="layout">
       <section class="panel">
@@ -165,7 +166,7 @@ function selectRequest(id){
     detail.append(row);
   }
   const actions=el("div","contact-actions");
-  const phone=el("a","btn","CALL CUSTOMER");phone.href="tel:"+String(request.phone).replace(/[^+\\d]/g,"");
+  const phone=el("a","btn","CALL CUSTOMER");phone.href="tel:"+String(request.phone).replace(/[() .-]/g,"");
   const email=el("a","btn ghost","EMAIL CUSTOMER");email.href="mailto:"+request.email;
   actions.append(phone,email);detail.append(actions);
   const statusLine=el("div","status-line");

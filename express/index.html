@@ -49,7 +49,7 @@ button{font:inherit}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .package-section{position:relative;z-index:2;margin-top:-26px;padding:0 0 16px;background:linear-gradient(180deg,rgba(7,8,9,0) 0,rgba(7,8,9,.92) 27px,#08090b 100%)}
 .package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.package-card{position:relative;min-width:0;height:260px;border:2px solid var(--gold);border-radius:15px;overflow:hidden;background:#0d0d0e;box-shadow:0 9px 23px #0009}
+.package-card{position:relative;min-width:0;height:292px;border:2px solid var(--gold);border-radius:15px;overflow:hidden;background:#0d0d0e;box-shadow:0 9px 23px #0009}
 .package-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .package-card:hover img{transform:scale(1.04)}
 .package-card:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.53) 32%,rgba(0,0,0,.97) 72%,#050505 100%)}
@@ -191,6 +191,10 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 .brand-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.1vw,30px);font-weight:800;letter-spacing:.02em;color:#f3f0e9;white-space:nowrap}
 .brand-subtitle{font-family:"DM Sans",Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.28em;color:#d6aa54;white-space:nowrap}
 @media(max-width:560px){.brand-title{font-size:18px}.brand-subtitle{font-size:9px;letter-spacing:.2em}}
+
+.package-buy{display:inline-flex;justify-content:center;align-items:center;margin:9px auto 0;padding:8px 14px;border:1px solid var(--gold2);border-radius:4px;color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.09em;text-decoration:none;transition:background .2s,color .2s}
+.package-buy:hover{background:var(--gold2);color:#111}
+.package-info{bottom:10px}
 </style>
 <link rel="canonical" href="https://claytons-express-furniture-assembly.onrender.com/">
 <meta property="og:type" content="website">
@@ -230,6 +234,7 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <a class="active" href="index.html">Home</a>
    <a href="quote.html">Request a Quote</a>
+   <a href="buy.html">Buy a Package</a>
    <a href="#service-areas">Service Areas</a>
    <a href="#faqs">FAQs</a>
    <a href="#contact">Contact</a>
@@ -262,19 +267,19 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
   <div class="wrap package-grid">
    <article class="package-card">
     <img src="https://images.unsplash.com/photo-1774578342040-e43e8016428c?auto=format&fit=crop&w=1100&q=88" alt="Bedroom with coordinated furniture and finished bed" loading="lazy">
-    <div class="package-info"><h2>Single-Room Setup</h2><div class="package-price">$475</div><p>Perfect for a bedroom, office,<br>or any single room.</p></div>
+    <div class="package-info"><h2>Single-Room Setup</h2><div class="package-price">$475</div><p>Perfect for a bedroom, office,<br>or any single room.</p><a class="package-buy" href="buy.html#single-room">CHOOSE PACKAGE →</a></div>
    </article>
    <article class="package-card">
     <img src="https://images.unsplash.com/photo-1758448755952-42b404bc6f39?auto=format&fit=crop&w=1100&q=88" alt="Elegant living room with assembled sofa and coffee table" loading="lazy">
-    <div class="package-info"><h2>Two-Room Setup</h2><div class="package-price">$875</div><p>Great for a living room<br>and bedroom.</p></div>
+    <div class="package-info"><h2>Two-Room Setup</h2><div class="package-price">$875</div><p>Great for a living room<br>and bedroom.</p><a class="package-buy" href="buy.html#two-room">CHOOSE PACKAGE →</a></div>
    </article>
    <article class="package-card">
     <img src="https://images.unsplash.com/photo-1771888703723-01d85da1dae1?auto=format&fit=crop&w=1100&q=88" alt="Modern dining space with coordinated furniture" loading="lazy">
-    <div class="package-info"><h2>Three-Room Setup</h2><div class="package-price">$1,750</div><p>Ideal for larger spaces.</p></div>
+    <div class="package-info"><h2>Three-Room Setup</h2><div class="package-price">$1,750</div><p>Ideal for larger spaces.</p><a class="package-buy" href="buy.html#three-room">CHOOSE PACKAGE →</a></div>
    </article>
    <article class="package-card">
     <img src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1100&q=88" alt="Spacious modern home interior" loading="lazy">
-    <div class="package-info"><h2>Whole-Home Setup</h2><div class="package-price">$3,000</div><p>A complete home setup.</p></div>
+    <div class="package-info"><h2>Whole-Home Setup</h2><div class="package-price">$3,000</div><p>A complete home setup.</p><a class="package-buy" href="buy.html#whole-home">CHOOSE PACKAGE →</a></div>
    </article>
   </div>
  </section>
@@ -299,7 +304,7 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
     <article class="area-zone"><h3>Capital &amp; Western Maryland</h3><ul><li>Montgomery County</li><li>Prince George’s County</li><li>Frederick County</li></ul></article>
     <article class="area-zone"><h3>Northeast &amp; Eastern Shore</h3><ul><li>Cecil County</li><li>Kent County</li><li>Queen Anne’s County</li></ul></article>
    </div>
-   <p class="area-note">Service availability is confirmed individually by ZIP code, project details, schedule, and travel requirements. Submitting a quote request does not reserve an appointment.</p>
+   <p class="area-note">Service availability is confirmed individually by ZIP code, project details, schedule, and travel requirements. Submitting a quote or package request does not reserve an appointment.</p>
    <div class="area-action"><a class="btn" href="quote.html">Request a Quote <span aria-hidden="true">→</span></a></div>
   </div>
  </section>
@@ -312,16 +317,16 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
    </div>
    <div class="faq-grid">
     <details class="faq-item">
-     <summary>How do I request a quote?</summary>
-     <div class="faq-answer">Choose a package on the <a href="quote.html">quote request page</a>, enter your contact and project information, and describe the rooms and furniture you need assembled. Clayton’s Express will review your request and contact you.</div>
+     <summary>How do I order a package?</summary>
+     <div class="faq-answer">Visit the <a href="buy.html">Buy a Package</a> page, choose one of the four fixed-price packages, and submit your project details. We review the request, confirm availability, and send payment instructions before a booking is confirmed.</div>
     </details>
     <details class="faq-item">
      <summary>Does submitting a quote request reserve my date?</summary>
      <div class="faq-answer">No. Your selected date and time are preferences only. Your appointment is not confirmed until Clayton’s Express contacts you.</div>
     </details>
     <details class="faq-item">
-     <summary>Do I have to pay when I submit a quote request?</summary>
-     <div class="faq-answer">No payment is collected through the quote request form. The form sends your project details to Clayton’s Express for review.</div>
+     <summary>When do I pay for a package?</summary>
+     <div class="faq-answer">Package orders are reviewed first. We confirm scope and availability, then send secure payment instructions. Full payment is required before the appointment is confirmed and before a team is dispatched.</div>
     </details>
     <details class="faq-item">
      <summary>Are furniture purchases included in the package prices?</summary>

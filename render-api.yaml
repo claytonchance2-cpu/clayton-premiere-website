@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: claytons-express-api
+    runtime: node
+    plan: free
+    region: virginia
+    repo: https://github.com/claytonchance2-cpu/clayton-premiere-website
+    branch: main
+    rootDir: express-api
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: claytons-express-requests
+          property: connectionString
+      - key: FRONTEND_ORIGIN
+        value: https://claytons-express-furniture-assembly.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: claytons-express-requests
+    databaseName: claytons_express_requests
+    user: claytons_express_requests_user
+    plan: free
+    region: virginia

@@ -120,10 +120,9 @@ function readCookie(req, name) {
   }
   return "";
 }
-function isOwner(req) {
-  if (!ADMIN_PASSWORD || !SESSION_SECRET) return false;
-  const token = readCookie(req, COOKIE_NAME);
-  const parts = token.split(".");
+function validSessionToken(token) {
+  if (!token || !ADMIN_PASSWORD || !SESSION_SECRET) return false;
+  const parts = String(token).split(".");
   if (parts.length !== 2) return false;
   const [payload, signature] = parts;
   if (!safeEqual(signPayload(payload), signature)) return false;
@@ -133,6 +132,14 @@ function isOwner(req) {
   } catch {
     return false;
   }
+}
+function isOwner(req) {
+  const cookieToken = readCookie(req, COOKIE_NAME);
+  const authorization = String(req.headers.authorization || "");
+  const bearerToken = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : "";
+  // Accept either the secure same-origin cookie or the short-lived dashboard
+  // bearer token. The latter is used as a fallback on browsers that don't retain cookies.
+  return validSessionToken(cookieToken) || validSessionToken(bearerToken);
 }
 function requireOwner(req, res, next) {
   if (!ADMIN_PASSWORD || !SESSION_SECRET) {
@@ -316,14 +323,17 @@ app.post("/api/admin/login", loginLimiter, (req, res) => {
   if (!safeEqual(password, ADMIN_PASSWORD)) {
     return res.status(401).json({ error: "The password was not accepted." });
   }
-  res.cookie(COOKIE_NAME, createSession(), {
+  const sessionToken = createSession();
+  res.cookie(COOKIE_NAME, sessionToken, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: true,
+    sameSite: "lax",
     path: "/",
     maxAge: SESSION_HOURS * 60 * 60 * 1000
   });
-  res.json({ ok: true });
+  res.setHeader("Cache-Control", "no-store");
+  // Return a short-lived token as a fallback for strict browser cookie settings.
+  res.json({ ok: true, token: sessionToken });
 });
 
 app.post("/api/admin/logout", requireOwner, (_req, res) => {

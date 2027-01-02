@@ -110,6 +110,8 @@ let selectedId=null;
 let selectedReviewId=null;
 const statuses=["new","reviewing","quoted","scheduled","completed","cancelled"];
 const labels={new:"New",reviewing:"Reviewing",quoted:"Quoted",scheduled:"Scheduled",completed:"Completed",cancelled:"Cancelled"};
+const paymentStatuses=["unpaid","pending","paid","refunded"];
+const paymentLabels={unpaid:"Unpaid",pending:"Payment pending",paid:"Paid",refunded:"Refunded"};
 function setText(id,value){document.getElementById(id).textContent=value??"—";}
 async function api(url,options={}){
   const headers={"Content-Type":"application/json",...(options.headers||{})};
@@ -143,9 +145,11 @@ function renderList(){
     left.append(el("strong","",""+request.customer_name));
     left.append(el("small","",request.request_number||"New request"));
     left.append(el("small","",request.package_name+" · "+formatDate(request.created_at)));
+    left.append(el("small","",request.request_type==="package_order"?"Package order":"Quote request"));
     const right=el("div","right");
     right.append(el("div","price",request.package_price));
     right.append(el("small","",labels[request.status]||request.status));
+    right.append(el("small","",paymentLabels[request.payment_status]||"Unpaid"));
     button.append(left,right);
     button.addEventListener("click",()=>selectRequest(request.id));
     list.append(button);
@@ -160,7 +164,11 @@ function selectRequest(id){
   detail.append(el("h3","",request.customer_name));
   detail.append(el("div","muted",request.request_number+" · "+formatDate(request.created_at)));
   const rows=[
+    ["Request type",request.request_type==="package_order"?"Package order":"Quote request"],
     ["Selected package",request.package_name+" — "+request.package_price],
+    ["Payment status",paymentLabels[request.payment_status]||"Unpaid"],
+    ["Payment reference",request.payment_reference||"Not recorded"],
+    ["Payment verified at",request.paid_at?formatDate(request.paid_at):"Not yet verified"],
     ["Phone",request.phone],
     ["Email",request.email],
     ["Project address",request.project_address+", "+request.city+", "+request.zip_code],
@@ -190,6 +198,42 @@ function selectRequest(id){
     finally{select.disabled=false;}
   });
   statusLine.append(select);detail.append(statusLine);
+
+  const paymentLine=el("div","status-line");
+  paymentLine.append(el("label","muted","Payment status"));
+  const paymentSelect=el("select");
+  paymentSelect.setAttribute("aria-label","Update payment status");
+  for(const paymentStatus of paymentStatuses){
+    const option=el("option","",paymentLabels[paymentStatus]);
+    option.value=paymentStatus;
+    if(paymentStatus===(request.payment_status||"unpaid"))option.selected=true;
+    paymentSelect.append(option);
+  }
+  paymentSelect.addEventListener("change",async()=>{
+    const nextPaymentStatus=paymentSelect.value;
+    let paymentReference="";
+    if(nextPaymentStatus==="paid"){
+      const verified=window.confirm("Only mark this as PAID after you have independently verified the money was received in your merchant or bank account. This control does not collect payment. Continue?");
+      if(!verified){paymentSelect.value=request.payment_status||"unpaid";return;}
+      const entered=window.prompt("Enter the payment transaction/reference number if available (optional):","");
+      if(entered===null){paymentSelect.value=request.payment_status||"unpaid";return;}
+      paymentReference=entered.trim();
+    }
+    paymentSelect.disabled=true;
+    try{
+      await api("/api/admin/requests/"+request.id,{
+        method:"PATCH",
+        body:JSON.stringify({paymentStatus:nextPaymentStatus,paymentReference})
+      });
+      await refreshRequests();
+    }catch(error){
+      alert(error.message);
+      paymentSelect.value=request.payment_status||"unpaid";
+    }finally{paymentSelect.disabled=false;}
+  });
+  paymentLine.append(paymentSelect);
+  detail.append(paymentLine);
+  detail.append(el("p","muted","Only mark a request as paid after independently verifying the actual payment. Unpaid or pending requests cannot be scheduled or completed."));
   renderList();
 }
 function renderReviewList(){

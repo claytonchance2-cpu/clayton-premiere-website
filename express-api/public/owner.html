@@ -164,6 +164,7 @@ function selectRequest(id){
     ["Phone",request.phone],
     ["Email",request.email],
     ["Project address",request.project_address+", "+request.city+", "+request.zip_code],
+    ["Service county",request.service_county||"Not recorded"],
     ["Preferred date",formatDate(request.preferred_service_date)],
     ["Preferred time",request.preferred_service_time||"Not specified"],
     ["Rooms and furniture",request.rooms_and_furniture]

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="Clayton's Express Furniture Assembly. Professional, reliable furniture assembly for homes across Baltimore County and surrounding areas.">
+<meta name="description" content="Clayton's Express Furniture Assembly. Furniture assembly quote requests for homes across 12 Maryland service areas, opening April 3, 2027.">
 <title>CLAYTON'S EXPRESS FURNITURE ASSEMBLY | Furniture Assembly Made Easy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +168,25 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 .policy-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:8px auto 0}.policy-links a{color:#d6a33a;text-decoration:underline;text-underline-offset:3px;font-size:12px;font-weight:700}.policy-links a:hover{color:#f1c15c}
+
+.launch-strip{background:linear-gradient(90deg,#17130b,#2b2111,#17130b);border-bottom:1px solid #8b672a;text-align:center;padding:9px 14px;color:#f5d27e;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.launch-strip strong{color:#fff}
+.brand-logo{display:block;width:300px;max-width:100%;height:auto;max-height:72px;object-fit:contain}
+.service-areas{padding:38px 0 34px;border-top:1px solid #5a461f;border-bottom:1px solid #5a461f;background:radial-gradient(ellipse at 50% 0,#1b1914 0,#08090b 68%)}
+.service-areas-heading{max-width:800px;text-align:center;margin:0 auto 22px}
+.service-areas-eyebrow{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.service-areas-heading h2{font:800 clamp(25px,3vw,36px)/1.15 "Manrope",sans-serif;margin:7px 0;color:#fff}
+.service-areas-heading p{font-size:14px;color:#d0ccc2;line-height:1.6;margin:0}
+.area-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.area-zone{border:1px solid #6b5126;border-radius:10px;background:linear-gradient(145deg,#171819,#0c0d0f);padding:18px 20px}
+.area-zone h3{font:800 15px "Manrope",sans-serif;color:var(--gold2);margin:0 0 11px}
+.area-zone ul{margin:0;padding-left:18px;columns:2;column-gap:20px;color:#eee;font-size:13px;line-height:1.9}
+.area-zone li{break-inside:avoid}
+.area-note{max-width:860px;margin:17px auto 0;text-align:center;color:#bcb7aa;font-size:12px;line-height:1.5}
+.area-action{text-align:center;margin-top:18px}
+@media(max-width:1240px){.brand-logo{width:260px;max-height:66px}}
+@media(max-width:860px){.brand-logo{width:225px;max-height:58px}.area-zones{grid-template-columns:1fr 1fr}.area-zone:last-child{grid-column:1/-1}}
+@media(max-width:560px){.brand-logo{width:190px;max-height:49px}.launch-strip{font-size:9px;letter-spacing:.07em;padding:8px 9px}.service-areas{padding:27px 0}.area-zones{grid-template-columns:1fr}.area-zone:last-child{grid-column:auto}.area-zone ul{columns:2}.service-areas-heading p{font-size:13px}}
 </style>
 <link rel="canonical" href="https://claytons-express-furniture-assembly.onrender.com/">
 <meta property="og:type" content="website">
@@ -203,13 +222,11 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
  <div class="wrap nav">
-  <a class="brand" href="index.html" aria-label="Clayton's Express home">
-   <svg class="brand-mark" viewBox="0 0 120 78" fill="none" aria-hidden="true"><path d="M8 38 60 4l52 34" stroke="currentColor" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 33v39h80V33M51 72V48h18v24" stroke="currentColor" stroke-width="5"/><path d="M27 52h10m-10 9h10m45-9h9m-9 9h9" stroke="currentColor" stroke-width="3"/><path d="M91 14h13v24" stroke="currentColor" stroke-width="5"/></svg>
-   <span class="brand-copy"><span class="brand-name">CLAYTON’S EXPRESS</span><span class="brand-sub">FURNITURE ASSEMBLY</span></span>
-  </a>
+  <a class="brand" href="index.html" aria-label="Clayton's Express home"><img class="brand-logo" src="claytons-express-logo.svg" alt="Clayton's Express Furniture Assembly — Furniture Assembly Made Easy"></a>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <a class="active" href="index.html">Home</a>
    <a href="quote.html">Request a Quote</a>
+   <a href="#service-areas">Service Areas</a>
    <a href="#faqs">FAQs</a>
    <a href="#contact">Contact</a>
   </nav>
@@ -221,14 +238,15 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
   <button class="menu-toggle" id="menuToggle" aria-controls="navLinks" aria-expanded="false">MENU</button>
  </div>
 </header>
+<div class="launch-strip"><strong>Official opening: April 3, 2027</strong> · Advance quote requests are welcome for service dates on or after launch.</div>
 <main id="main">
  <section class="hero" aria-label="Furniture assembly made easy">
   <img class="hero-photo" src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2200&q=88" alt="" fetchpriority="high">
   <div class="wrap hero-inner">
    <div class="hero-copy">
-    <div class="eyebrow">PROFESSIONAL <span aria-hidden="true">◆</span> RELIABLE <span aria-hidden="true">◆</span> EFFICIENT</div>
+    <div class="eyebrow">OPENING APRIL 3, 2027 <span aria-hidden="true">◆</span> 12 MARYLAND SERVICE AREAS</div>
     <h1>FURNITURE ASSEMBLY<span>MADE EASY</span></h1>
-    <p>Let Clayton’s Express take the hassle out of assembling your new furniture. We’ll get the job done right — on time, and with the highest level of care.</p>
+    <p>From bedrooms and home offices to larger home setups, request furniture assembly with clear package options and a written quote before work begins.</p>
     <div class="hero-actions">
      <a class="btn" href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg>Request a Quote <span aria-hidden="true">→</span></a>
      <a class="btn btn-outline" href="tel:+14438917777"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.32.56 3.58.56a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.26.2 2.46.56 3.58a1 1 0 01-.24 1.02L6.6 10.8z"/></svg>Call Now</a>
@@ -261,7 +279,24 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
    <div class="trust-item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 3 34 9v10c0 9-6 14-14 18C12 33 6 28 6 19V9l14-6z"/><path d="m12 20 5 5 11-12"/></svg><span>Professional Assembly</span></div>
    <div class="trust-item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="20" cy="21" r="14"/><path d="M20 12v10l7 4M14 3H8m24 0h-6"/></svg><span>On-Time Service</span></div>
    <div class="trust-item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 3 34 9v10c0 9-6 14-14 18C12 33 6 28 6 19V9l14-6z"/><path d="m12 20 5 5 11-12"/></svg><span>Quality &amp; Care</span></div>
-   <div class="trust-item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 37s13-13 13-23a13 13 0 10-26 0c0 10 13 23 13 23z"/><circle cx="20" cy="14" r="4"/></svg><span>Baltimore County<br>&amp; Surrounding Areas</span></div>
+   <div class="trust-item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 37s13-13 13-23a13 13 0 10-26 0c0 10 13 23 13 23z"/><circle cx="20" cy="14" r="4"/></svg><span>12 Maryland<br>Service Areas</span></div>
+  </div>
+ </section>
+
+ <section class="service-areas" id="service-areas" aria-labelledby="serviceAreasTitle">
+  <div class="wrap">
+   <div class="service-areas-heading">
+    <div class="service-areas-eyebrow">Our Maryland Coverage</div>
+    <h2 id="serviceAreasTitle">12 Maryland Service Areas</h2>
+    <p>Clayton’s Express plans to serve homes across the following Maryland counties and Baltimore City. Enter your county and ZIP code when requesting a quote so we can review availability and travel needs. Any applicable travel charge will be disclosed in your written quote before you accept.</p>
+   </div>
+   <div class="area-zones">
+    <article class="area-zone"><h3>Baltimore &amp; Central Maryland</h3><ul><li>Baltimore County</li><li>Baltimore City</li><li>Howard County</li><li>Anne Arundel County</li><li>Carroll County</li><li>Harford County</li></ul></article>
+    <article class="area-zone"><h3>Capital &amp; Western Maryland</h3><ul><li>Montgomery County</li><li>Prince George’s County</li><li>Frederick County</li></ul></article>
+    <article class="area-zone"><h3>Northeast &amp; Eastern Shore</h3><ul><li>Cecil County</li><li>Kent County</li><li>Queen Anne’s County</li></ul></article>
+   </div>
+   <p class="area-note">Service availability is confirmed individually by ZIP code, project details, schedule, and travel requirements. Submitting a quote request does not reserve an appointment.</p>
+   <div class="area-action"><a class="btn" href="quote.html">Request a Quote <span aria-hidden="true">→</span></a></div>
   </div>
  </section>
  <section class="faq-section" id="faqs" aria-labelledby="faqTitle">
@@ -290,7 +325,7 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
     </details>
     <details class="faq-item">
      <summary>What areas do you serve?</summary>
-     <div class="faq-answer">Clayton’s Express serves Baltimore County and surrounding areas. Contact us with your ZIP code so we can confirm service availability.</div>
+     <div class="faq-answer">Clayton’s Express plans to serve Baltimore County, Baltimore City, Howard, Carroll, Anne Arundel, Harford, Montgomery, Prince George’s, Frederick, Kent, Queen Anne’s, and Cecil. Select your service county on the quote form. Availability and any applicable travel charge are confirmed in writing before you accept a quote.</div>
     </details>
     <details class="faq-item">
      <summary>How can I contact Clayton’s Express?</summary>
@@ -329,12 +364,12 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
  </section>
  <section class="service-details" aria-label="Service area and business hours">
   <div class="wrap service-details-grid">
-   <div class="service-detail"><h2>Service Area</h2><p>Baltimore County and surrounding areas. Contact us with your ZIP code to confirm service availability.</p></div>
+   <div class="service-detail"><h2>Service Area</h2><p>12 Maryland service areas: Baltimore County, Baltimore City, Howard, Carroll, Anne Arundel, Harford, Montgomery, Prince George’s, Frederick, Kent, Queen Anne’s, and Cecil.</p></div>
    <div class="service-detail"><h2>Business Hours</h2><p>Monday–Friday: 8:45 AM–6:45 PM · Saturday and Sunday: Closed</p></div>
   </div>
  </section>
 </main>
-<footer><div class="wrap footer-inner"><span class="footer-brand">CLAYTON’S EXPRESS · FURNITURE ASSEMBLY</span><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a><span>© <span id="year"></span> Clayton’s Express</span></div>
+<footer><div class="wrap footer-inner"><span class="footer-brand">CLAYTON’S EXPRESS · FURNITURE ASSEMBLY</span><span>Furniture Assembly Made Easy.</span><span>Opening April 3, 2027</span><a href="tel:+14438917777">443-891-7777</a><span>© <span id="year"></span> Clayton’s Express</span></div>
 <div class="wrap"><nav class="policy-links" aria-label="Customer policies"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Service Terms</a><a href="cancellation.html">Cancellation &amp; Rescheduling</a><a href="payments.html">Deposit &amp; Payment</a><a href="damage.html">Damage &amp; Existing Conditions</a></nav></div></footer>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();

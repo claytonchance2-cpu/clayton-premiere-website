@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101114">
-<meta name="description" content="Request a furniture assembly quote from Clayton's Express.">
+<meta name="description" content="Request a furniture assembly quote from Clayton's Express for service across 12 Maryland service areas, opening April 3, 2027.">
 <title>Request a Quote | CLAYTON'S EXPRESS FURNITURE ASSEMBLY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,12 +21,15 @@ footer{background:#050607;color:#c4c6cb;padding:23px 0;font-size:12px;border-top
 @media(max-width:420px){.links{gap:8px}.links a{font-size:10px}.wrap{width:calc(100% - 26px)}}
 .policy-consent{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #66502a;border-radius:7px;background:#17140e}.policy-consent input{width:17px;height:17px;flex:0 0 auto;margin:3px 0 0;accent-color:#f1c15c}.policy-consent label{font-size:11px;line-height:1.5;font-weight:500;margin:0;color:#ddd8cd}.policy-consent a{color:#f1c15c;text-decoration:underline;text-underline-offset:3px}
 .policy-links{display:flex;justify-content:center;gap:9px 15px;flex-wrap:wrap;margin:9px auto 0}.policy-links a{color:#d6a33a;text-decoration:underline;text-underline-offset:3px;font-size:11px;font-weight:700}.policy-links a:hover{color:#f1c15c}
+
+.launch-strip{background:linear-gradient(90deg,#17130b,#2b2111,#17130b);border-bottom:1px solid #8b672a;text-align:center;padding:9px 12px;color:#f5d27e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.brand-logo{display:block;width:250px;max-width:45vw;height:auto;max-height:64px;object-fit:contain}
+@media(max-width:560px){.brand-logo{width:190px;max-height:48px}.launch-strip{font-size:9px;letter-spacing:.05em}}
 </style>
 <link rel="canonical" href="https://claytons-express-furniture-assembly.onrender.com/quote.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clayton's Express Furniture Assembly">
 <meta property="og:title" content="Request a Quote | CLAYTON'S EXPRESS FURNITURE ASSEMBLY">
-<meta property="og:description" content="Request a furniture assembly quote from Clayton's Express Furniture Assembly, serving Baltimore County and surrounding areas.">
+<meta property="og:description" content="Request a furniture assembly quote from Clayton's Express Furniture Assembly, serving 12 Maryland service areas.">
 <meta property="og:url" content="https://claytons-express-furniture-assembly.onrender.com/quote.html">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -34,10 +37,11 @@ footer{background:#050607;color:#c4c6cb;padding:23px 0;font-size:12px;border-top
 <meta name="twitter:description" content="Request a furniture assembly quote from Clayton's Express Furniture Assembly, serving Baltimore County and surrounding areas.">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">CLAYTON'S EXPRESS<small>FURNITURE ASSEMBLY</small></a><nav class="links"><a href="index.html#packages">Packages</a><a href="index.html#contact">Service Area & Contact</a></nav><a class="nav-cta" href="index.html">BACK TO HOME</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html" aria-label="Clayton's Express home"><img class="brand-logo" src="claytons-express-logo.svg" alt="Clayton's Express Furniture Assembly — Furniture Assembly Made Easy"></a><nav class="links"><a href="index.html#packages">Packages</a><a href="index.html#contact">Service Area & Contact</a></nav><a class="nav-cta" href="index.html">BACK TO HOME</a></div></header>
+<div class="launch-strip"><strong>Official opening: April 3, 2027</strong> · Advance quote requests accepted for dates on or after launch.</div>
 <main>
 <div class="wrap">
-<div class="intro"><div class="eyebrow">Serving Baltimore County & Surrounding Areas</div><h1>Request a Quote</h1><p>Choose your setup and tell us a little about your project. We'll review your request and contact you.</p><div class="quick-contact"><a href="tel:+14438917777">Call 443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a></div></div>
+<div class="intro"><div class="eyebrow">12 Maryland Service Areas · Opening April 3, 2027</div><h1>Request a Quote</h1><p>Choose your setup, select your county, and tell us about your project. We’ll review your request, confirm coverage and any travel needs, and contact you with a written quote.</p><div class="quick-contact"><a href="tel:+14438917777">Call 443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a></div></div>
 <section class="panel" aria-label="Quote request form">
 <div class="selected"><div><small>YOUR SELECTED PACKAGE</small><strong id="packageName">Choose a package below</strong></div><div class="price" id="packagePrice">$0</div></div>
 <form id="quoteForm">
@@ -46,19 +50,20 @@ footer{background:#050607;color:#c4c6cb;padding:23px 0;font-size:12px;border-top
 <div><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required></div>
 <div class="row"><div><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div><div><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required></div></div>
 <div><label for="address">Project address *</label><input id="address" name="address" autocomplete="street-address" required></div>
-<div class="row"><div><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div><div><label for="zip">ZIP code *</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></div></div>
+<div class="row"><div><label for="county">County / service area *</label><select id="county" name="county" required><option value="">Choose your county or city</option><option>Baltimore County</option><option>Baltimore City</option><option>Howard County</option><option>Carroll County</option><option>Anne Arundel County</option><option>Harford County</option><option>Montgomery County</option><option>Prince George's County</option><option>Frederick County</option><option>Kent County</option><option>Queen Anne's County</option><option>Cecil County</option></select></div><div><label for="city">City / town *</label><input id="city" name="city" autocomplete="address-level2" required></div></div>
+<div><label for="zip">ZIP code *</label><input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required><div class="hint">We use your county and ZIP code to review service availability and travel needs.</div></div>
 <div class="row"><div><label for="date">Preferred service date</label><input id="date" name="date" type="date"></div><div><label for="time">Preferred service time</label><select id="time" name="time"><option value="">Select a preferred time</option><option>8:45 AM</option><option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>3:30 PM</option><option>4:00 PM</option><option>4:30 PM</option><option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option></select></div></div>
 <div><label for="details">Tell us about your rooms and furniture *</label><textarea id="details" name="details" placeholder="Which rooms need to be set up? What furniture needs assembly?" required></textarea><div class="hint">Please include the room types and the furniture you want assembled.</div></div>
 <div class="policy-consent"><input id="termsAccepted" name="termsAccepted" type="checkbox" required><label for="termsAccepted">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Service Terms</a>, <a href="cancellation.html" target="_blank" rel="noopener">Cancellation &amp; Rescheduling Policy</a>, <a href="payments.html" target="_blank" rel="noopener">Deposit &amp; Payment Policy</a>, and <a href="damage.html" target="_blank" rel="noopener">Damage &amp; Existing-Condition Policy</a>. I have also reviewed the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
 <button class="submit" id="sendRequest" type="submit">SEND MY QUOTE REQUEST →</button>
-<div class="fine">Submitting this form sends a quote request only. No payment is taken and your preferred date and time are not confirmed until Clayton's Express contacts you. Furniture purchases are not included.</div>
+<div class="fine">Submitting this form sends a quote request only. No payment is taken and no appointment is confirmed until Clayton's Express contacts you. Service appointments are planned to begin April 3, 2027. Any applicable travel charge will be included in the written quote before you accept. Furniture purchases are not included.</div>
 </form>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
 <div style="text-align:center"><a class="back" href="index.html">← Back to home</a></div>
 </div>
 </main>
-<footer><div class="wrap foot"><strong>CLAYTON'S EXPRESS FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a><span>Baltimore County & Surrounding Areas</span><span>© <span id="year"></span> Clayton's Express</span></div><div class="wrap"><nav class="policy-links" aria-label="Customer policies"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Service Terms</a><a href="cancellation.html">Cancellation &amp; Rescheduling</a><a href="payments.html">Deposit &amp; Payment</a><a href="damage.html">Damage &amp; Existing Conditions</a></nav></div></footer>
+<footer><div class="wrap foot"><strong>CLAYTON'S EXPRESS FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a><a href="mailto:claytonpremiere@gmail.com">claytonpremiere@gmail.com</a><span>12 Maryland Service Areas</span><span>© <span id="year"></span> Clayton's Express</span></div><div class="wrap"><nav class="policy-links" aria-label="Customer policies"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Service Terms</a><a href="cancellation.html">Cancellation &amp; Rescheduling</a><a href="payments.html">Deposit &amp; Payment</a><a href="damage.html">Damage &amp; Existing Conditions</a></nav></div></footer>
 <script>
 const packages={
  one:{name:'Single-Room Setup',price:'$449'},
@@ -80,9 +85,8 @@ setPackage(packageSelect.value);
 packageSelect.addEventListener('change',()=>setPackage(packageSelect.value));
 document.getElementById('year').textContent=new Date().getFullYear();
 const dateInput=document.getElementById('date');
-const today=new Date();
-const yyyy=today.getFullYear(),mm=String(today.getMonth()+1).padStart(2,'0'),dd=String(today.getDate()).padStart(2,'0');
-dateInput.min=yyyy+'-'+mm+'-'+dd;
+const LAUNCH_DATE='2027-04-03';
+dateInput.min=LAUNCH_DATE;
 const API_BASE_URL = "https://claytons-express-api.onrender.com";
 document.getElementById('quoteForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -96,6 +100,7 @@ document.getElementById('quoteForm').addEventListener('submit',async e=>{
   package:fd.get('package'),
   address:fd.get('address'),
   city:fd.get('city'),
+  county:fd.get('county'),
   zip:fd.get('zip'),
   date:fd.get('date'),
   time:fd.get('time'),

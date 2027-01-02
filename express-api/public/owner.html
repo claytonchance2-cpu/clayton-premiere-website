@@ -96,6 +96,7 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
 </main>
 <script>
 const loginSection=document.getElementById("login");
+let ownerToken=sessionStorage.getItem("ce_owner_token")||"";
 const appSection=document.getElementById("app");
 const list=document.getElementById("requestList");
 const detail=document.getElementById("detail");
@@ -111,9 +112,16 @@ const statuses=["new","reviewing","quoted","scheduled","completed","cancelled"];
 const labels={new:"New",reviewing:"Reviewing",quoted:"Quoted",scheduled:"Scheduled",completed:"Completed",cancelled:"Cancelled"};
 function setText(id,value){document.getElementById(id).textContent=value??"—";}
 async function api(url,options={}){
-  const response=await fetch(url,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  if(ownerToken)headers.Authorization="Bearer "+ownerToken;
+  const response=await fetch(url,{credentials:"same-origin",...options,headers});
   const data=await response.json().catch(()=>({}));
-  if(response.status===401){showLogin();throw new Error("Please sign in again.");}
+  if(response.status===401){
+    ownerToken="";
+    sessionStorage.removeItem("ce_owner_token");
+    showLogin();
+    throw new Error("Your sign-in session expired. Please sign in again.");
+  }
   if(!response.ok)throw new Error(data.error||"The request could not be completed.");
   return data;
 }
@@ -271,13 +279,18 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
   const error=document.getElementById("loginError");
   error.textContent="";
   try{
-    await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:document.getElementById("password").value})});
+    const loginResult=await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:document.getElementById("password").value})});
+    if(!loginResult.token)throw new Error("Sign-in succeeded but the session could not be created. Please try again.");
+    ownerToken=loginResult.token;
+    sessionStorage.setItem("ce_owner_token",ownerToken);
     document.getElementById("password").value="";
     showApp();await refreshRequests();
   }catch(err){error.textContent=err.message;}
 });
 document.getElementById("logout").addEventListener("click",async()=>{
   try{await api("/api/admin/logout",{method:"POST",body:"{}"});}catch{}
+  ownerToken="";
+  sessionStorage.removeItem("ce_owner_token");
   showLogin();
 });
 filter.addEventListener("change",()=>refreshRequests().catch(error=>alert(error.message)));

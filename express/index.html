@@ -69,6 +69,12 @@ button{font:inherit}
 .review-title{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font:800 22px/1.1 "Manrope",sans-serif;margin-bottom:9px}
 .review-title .gold-line{color:var(--gold2);letter-spacing:.14em;font:800 10px "DM Sans",sans-serif;border:1px solid #806126;border-radius:20px;padding:5px 9px}
 .review-copy p{font-size:15px;line-height:1.45;color:#eee;margin:2px 0 9px}
+.approved-reviews{display:grid;gap:8px;margin:2px 0 8px;max-height:150px;overflow:auto}
+.approved-review{padding:8px 10px;border:1px solid #47391f;border-radius:7px;background:#100f0d}
+.approved-review-stars{color:var(--gold2);font-size:14px;letter-spacing:2px;line-height:1.2}
+.approved-review-text{font-size:12px;line-height:1.4;color:#f0eee8;margin-top:4px;overflow-wrap:anywhere}
+.approved-review-name{font-size:10px;color:#c6b487;font-weight:800;margin-top:4px}
+.approved-review-empty{font-size:11px;color:#b9b5ab;line-height:1.4;padding:7px 0}
 .review-copy a{display:inline-flex;align-items:center;gap:7px;color:var(--gold2);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .mini-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:0}
 .mini-gallery img{width:100%;height:100%;min-height:132px;object-fit:cover;border-radius:9px;border:1px solid #806126}
@@ -233,6 +239,7 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
     <div class="review-copy">
      <div class="review-title">Customer Reviews</div>
      <p>Have we helped put your space together? Share your experience with our team. We read every submission and review it before deciding whether to feature it on our website.</p>
+     <div id="approvedReviews" class="approved-reviews" aria-live="polite"><div class="approved-review-empty">Customer reviews will appear here after a review is approved for publication.</div></div>
      <a href="feedback.html">SHARE YOUR EXPERIENCE <span aria-hidden="true">→</span></a>
     </div>
     <div class="mini-gallery" aria-label="Room inspiration photographs">
@@ -262,6 +269,22 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.getElementById("menuToggle"),links=document.getElementById("navLinks");
 menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE":"MENU";});
+const approvedReviews=document.getElementById("approvedReviews");
+fetch("https://claytons-express-api.onrender.com/api/reviews/public")
+ .then(response=>{if(!response.ok)throw new Error("Reviews unavailable");return response.json();})
+ .then(data=>{
+   const items=(data.reviews||[]).slice(0,2);
+   if(!items.length)return;
+   approvedReviews.replaceChildren();
+   for(const item of items){
+     const card=document.createElement("article");card.className="approved-review";
+     const stars=document.createElement("div");stars.className="approved-review-stars";stars.textContent="★".repeat(Number(item.rating))+"☆".repeat(5-Number(item.rating));
+     const text=document.createElement("div");text.className="approved-review-text";text.textContent="“"+item.review_text+"”";
+     const name=document.createElement("div");name.className="approved-review-name";name.textContent="— "+item.display_name;
+     card.append(stars,text,name);approvedReviews.append(card);
+   }
+ })
+ .catch(()=>{});
 </script>
 </body>
 </html>

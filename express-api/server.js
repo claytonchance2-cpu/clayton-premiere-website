@@ -80,10 +80,10 @@ const loginLimiter = rateLimit({
 });
 
 const PACKAGES = {
-  one: { name: "Single-Room Setup", price: "$435.99" },
-  two: { name: "Two-Room Setup", price: "$685.99" },
-  three: { name: "Three-Room Setup", price: "$1,500" },
-  house: { name: "Whole-Home Setup", price: "$2,800" }
+  one: { name: "Single-Room Setup", price: "$449" },
+  two: { name: "Two-Room Setup", price: "$749" },
+  three: { name: "Three-Room Setup", price: "$1,600" },
+  house: { name: "Whole-Home Setup", price: "$3,000" }
 };
 const STATUSES = ["new", "reviewing", "quoted", "scheduled", "completed", "cancelled"];
 

@@ -20,6 +20,18 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
 .detail{padding:18px;min-height:420px}.detail h3{font:800 20px Manrope;margin:0 0 5px}.detail-row{padding:12px 0;border-bottom:1px solid var(--line)}.detail-row small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.detail-row p{margin:4px 0 0;overflow-wrap:anywhere}.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.status-line{display:flex;gap:9px;align-items:center;margin-top:20px}.status-line select{max-width:180px}.empty{padding:35px 18px;color:var(--muted);text-align:center}.notice{padding:10px 14px;background:#28251d;color:#e5d2a9;border-radius:6px;font-size:12px;margin:12px 0}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.list{max-height:460px}}
 @media(max-width:600px){.wrap{padding:15px}.top{padding:14px 15px}.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:flex-start}.stat{padding:12px}.stat strong{font-size:24px}.detail{min-height:unset}}
+
+.dashboard-tabs{display:flex;gap:9px;margin:18px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.dashboard-tab{background:transparent;color:var(--muted);border:1px solid transparent;padding:10px 15px;border-radius:6px;font-weight:800}
+.dashboard-tab.active{background:#252017;color:var(--gold);border-color:#6e5526}
+.tab-count{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;border-radius:99px;background:var(--gold);color:#111;font-size:10px;margin-left:5px;padding:0 5px}
+.dashboard-view{display:none}.dashboard-view.active{display:block}
+.review-stars{color:var(--gold);font-size:22px;letter-spacing:3px}
+.review-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn.approve{background:#294b37;color:#dcf4e2}.btn.reject{background:#512d2d;color:#ffe3e3}
+.review-permission{font-size:12px;color:var(--muted);padding:10px;background:#0f1115;border:1px solid var(--line);border-radius:6px;margin-top:14px}
+@media(max-width:600px){.dashboard-tabs{gap:5px}.dashboard-tab{padding:9px 10px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -39,6 +51,14 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
 <section id="app">
   <div class="heading"><div><div class="gold" style="font-size:10px;font-weight:800;letter-spacing:.18em">CLAYTON'S EXPRESS</div><h1>Quote Requests</h1><div class="muted">Manage new inquiries, quotes, appointments, and completed work.</div></div><button class="btn ghost" id="logout">SIGN OUT</button></div>
   <div class="notice">Customer contact details are private. Keep this dashboard password confidential and sign out on shared devices.</div>
+  <nav class="dashboard-tabs" aria-label="Dashboard sections">
+    <button class="dashboard-tab active" type="button" data-view="requests">Quote Requests</button>
+    <button class="dashboard-tab" type="button" data-view="reviews">Customer Reviews <span id="pendingReviewCount" class="tab-count">0</span></button>
+  </nav>
+  <nav class="dashboard-tabs" aria-label="Dashboard sections">
+    <button class="dashboard-tab active" type="button" data-view="requests">Quote Requests</button>
+    <button class="dashboard-tab" type="button" data-view="reviews">Customer Reviews <span id="pendingReviewCount" class="tab-count">0</span></button>
+  </nav>
   <div class="notice"><strong>Database storage reminder:</strong> This is a temporary free PostgreSQL database. It expires 30 days after creation and has no backups. Upgrade it before relying on this dashboard for ongoing customer records.</div>
   <div class="stats">
     <div class="stat"><span>Total requests</span><strong id="s-total">—</strong></div>
@@ -48,6 +68,7 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
     <div class="stat"><span>Quoted</span><strong id="s-quoted">—</strong></div>
     <div class="stat"><span>Scheduled / completed</span><strong id="s-done">—</strong></div>
   </div>
+  <div id="requestsView" class="dashboard-view active">
   <div class="layout">
     <section class="panel">
       <div class="panel-head"><h2>Incoming requests</h2><select class="filter" id="filter"><option value="all">All requests</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="quoted">Quoted</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
@@ -58,6 +79,18 @@ button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background
       <div class="detail" id="detail"><div class="empty">Choose a request from the list to see customer details.</div></div>
     </section>
   </div>
+  <div id="reviewsView" class="dashboard-view">
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head"><h2>Customer feedback</h2><select class="filter" id="reviewFilter"><option value="pending">Pending review</option><option value="all">All reviews</option><option value="approved">Approved</option><option value="rejected">Not published</option></select></div>
+        <div class="list" id="reviewList"><div class="empty">Loading customer feedback…</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Feedback details</h2><span class="muted" id="reviewNumber">Select a review</span></div>
+        <div class="detail" id="reviewDetail"><div class="empty">Choose a review to read it and decide whether to publish it.</div></div>
+      </section>
+    </div>
+  </div>
 </section>
 </main>
 <script>
@@ -66,8 +99,13 @@ const appSection=document.getElementById("app");
 const list=document.getElementById("requestList");
 const detail=document.getElementById("detail");
 const filter=document.getElementById("filter");
+const reviewList=document.getElementById("reviewList");
+const reviewDetail=document.getElementById("reviewDetail");
+const reviewFilter=document.getElementById("reviewFilter");
 let requests=[];
+let reviews=[];
 let selectedId=null;
+let selectedReviewId=null;
 const statuses=["new","reviewing","quoted","scheduled","completed","cancelled"];
 const labels={new:"New",reviewing:"Reviewing",quoted:"Quoted",scheduled:"Scheduled",completed:"Completed",cancelled:"Cancelled"};
 function setText(id,value){document.getElementById(id).textContent=value??"—";}
@@ -93,7 +131,7 @@ function renderList(){
     const button=el("button","request"+(request.id===selectedId?" active":""));
     button.type="button";
     const left=el("div");
-    left.append(el("strong", "", request.customer_name));
+    left.append(el("strong","",""+request.customer_name));
     left.append(el("small","",request.request_number||"New request"));
     left.append(el("small","",request.package_name+" · "+formatDate(request.created_at)));
     const right=el("div","right");
@@ -127,7 +165,7 @@ function selectRequest(id){
     detail.append(row);
   }
   const actions=el("div","contact-actions");
-  const phone=el("a","btn","CALL CUSTOMER");phone.href="tel:"+String(request.phone).replace(/[^+\d]/g,"");
+  const phone=el("a","btn","CALL CUSTOMER");phone.href="tel:"+String(request.phone).replace(/[^+\\d]/g,"");
   const email=el("a","btn ghost","EMAIL CUSTOMER");email.href="mailto:"+request.email;
   actions.append(phone,email);detail.append(actions);
   const statusLine=el("div","status-line");
@@ -137,24 +175,96 @@ function selectRequest(id){
   for(const status of statuses){const option=el("option","",labels[status]);option.value=status;if(status===request.status)option.selected=true;select.append(option);}
   select.addEventListener("change",async()=>{
     select.disabled=true;
-    try{await api("/api/admin/requests/"+request.id,{method:"PATCH",body:JSON.stringify({status:select.value})});await refresh();}
+    try{await api("/api/admin/requests/"+request.id,{method:"PATCH",body:JSON.stringify({status:select.value})});await refreshRequests();}
     catch(error){alert(error.message);select.value=request.status;}
     finally{select.disabled=false;}
   });
   statusLine.append(select);detail.append(statusLine);
   renderList();
 }
-async function refresh(){
-  const [summary,data]=await Promise.all([api("/api/admin/summary"),api("/api/admin/requests?status="+encodeURIComponent(filter.value))]);
+function renderReviewList(){
+  reviewList.replaceChildren();
+  if(!reviews.length){reviewList.append(el("div","empty","No reviews found for this filter."));return;}
+  for(const review of reviews){
+    const button=el("button","request"+(review.id===selectedReviewId?" active":""));
+    button.type="button";
+    const left=el("div");
+    left.append(el("strong","",review.display_name));
+    left.append(el("small","",review.reference_number||"Customer feedback"));
+    left.append(el("small","",formatDate(review.created_at)));
+    const right=el("div","right");
+    right.append(el("div","price","★".repeat(Number(review.rating))));
+    right.append(el("small","",review.status==="approved"?"Approved":review.status==="rejected"?"Not published":"Pending"));
+    button.append(left,right);
+    button.addEventListener("click",()=>selectReview(review.id));
+    reviewList.append(button);
+  }
+}
+function selectReview(id){
+  selectedReviewId=id;
+  const review=reviews.find(item=>item.id===id);
+  if(!review)return;
+  document.getElementById("reviewNumber").textContent=review.reference_number||"Review";
+  reviewDetail.replaceChildren();
+  reviewDetail.append(el("h3","",review.display_name));
+  reviewDetail.append(el("div","muted",review.reference_number+" · "+formatDate(review.created_at)));
+  reviewDetail.append(el("div","review-stars","★".repeat(Number(review.rating))+"☆".repeat(5-Number(review.rating))));
+  const row=el("div","detail-row");
+  row.append(el("small","","Customer feedback"),el("p","",review.review_text));
+  reviewDetail.append(row);
+  reviewDetail.append(el("div","review-permission",review.allow_publication
+    ?"The customer gave permission for this review to appear publicly using the name shown."
+    :"The customer did not give permission to publish this review. It can remain private, but cannot be approved for the public website."));
+  const actions=el("div","review-actions");
+  const approve=el("button","btn approve","APPROVE & PUBLISH");
+  approve.type="button";approve.disabled=!review.allow_publication||review.status==="approved";
+  approve.addEventListener("click",()=>updateReviewStatus(review.id,"approved",approve));
+  const reject=el("button","btn reject","DO NOT PUBLISH");
+  reject.type="button";reject.disabled=review.status==="rejected";
+  reject.addEventListener("click",()=>updateReviewStatus(review.id,"rejected",reject));
+  actions.append(approve,reject);reviewDetail.append(actions);
+  renderReviewList();
+}
+async function updateReviewStatus(id,status,button){
+  button.disabled=true;
+  try{await api("/api/admin/reviews/"+id,{method:"PATCH",body:JSON.stringify({status})});await refreshReviews();}
+  catch(error){alert(error.message);button.disabled=false;}
+}
+async function refreshRequests(){
+  const [summary,data,pendingData]=await Promise.all([
+    api("/api/admin/summary"),
+    api("/api/admin/requests?status="+encodeURIComponent(filter.value)),
+    api("/api/admin/reviews?status=pending")
+  ]);
   setText("s-total",summary.total);setText("s-today",summary.today);setText("s-new",summary.new);
   setText("s-reviewing",summary.reviewing);setText("s-quoted",summary.quoted);
   setText("s-done",Number(summary.scheduled||0)+Number(summary.completed||0));
+  setText("pendingReviewCount",(pendingData.reviews||[]).length);
   requests=data.requests||[];
   if(!requests.some(item=>item.id===selectedId))selectedId=requests[0]?.id??null;
   renderList();
   if(selectedId!==null)selectRequest(selectedId);
   else{detail.replaceChildren(el("div","empty","Choose a request from the list to see customer details."));document.getElementById("detailNumber").textContent="Select a request";}
 }
+async function refreshReviews(){
+  const [data,pendingData]=await Promise.all([
+    api("/api/admin/reviews?status="+encodeURIComponent(reviewFilter.value)),
+    api("/api/admin/reviews?status=pending")
+  ]);
+  setText("pendingReviewCount",(pendingData.reviews||[]).length);
+  reviews=data.reviews||[];
+  if(!reviews.some(item=>item.id===selectedReviewId))selectedReviewId=reviews[0]?.id??null;
+  renderReviewList();
+  if(selectedReviewId!==null)selectReview(selectedReviewId);
+  else{reviewDetail.replaceChildren(el("div","empty","Choose a review to read it and decide whether to publish it."));document.getElementById("reviewNumber").textContent="Select a review";}
+}
+function switchView(view){
+  document.querySelectorAll(".dashboard-tab").forEach(button=>button.classList.toggle("active",button.dataset.view===view));
+  document.getElementById("requestsView").classList.toggle("active",view==="requests");
+  document.getElementById("reviewsView").classList.toggle("active",view==="reviews");
+  if(view==="reviews")refreshReviews().catch(error=>alert(error.message));
+}
+document.querySelectorAll(".dashboard-tab").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.view)));
 document.getElementById("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const error=document.getElementById("loginError");
@@ -162,16 +272,17 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
   try{
     await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:document.getElementById("password").value})});
     document.getElementById("password").value="";
-    showApp();await refresh();
+    showApp();await refreshRequests();
   }catch(err){error.textContent=err.message;}
 });
 document.getElementById("logout").addEventListener("click",async()=>{
   try{await api("/api/admin/logout",{method:"POST",body:"{}"});}catch{}
   showLogin();
 });
-filter.addEventListener("change",()=>refresh().catch(error=>alert(error.message)));
+filter.addEventListener("change",()=>refreshRequests().catch(error=>alert(error.message)));
+reviewFilter.addEventListener("change",()=>refreshReviews().catch(error=>alert(error.message)));
 async function boot(){
-  try{await api("/api/admin/summary");showApp();await refresh();}
+  try{await api("/api/admin/summary");showApp();await refreshRequests();}
   catch{showLogin();}
 }
 boot();

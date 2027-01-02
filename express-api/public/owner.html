@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0f">
+<title>Owner Dashboard | Clayton's Express</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f25;--ink:#f7f7f5;--muted:#a4a8b1;--gold:#d6b77a;--line:#30343c;--good:#8ac49e;--bad:#e69c9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",Arial,sans-serif}button,input,select{font:inherit}a{color:inherit}.wrap{max-width:1280px;margin:auto;padding:25px}
+header{border-bottom:1px solid var(--line);background:#090a0d}.top{max-width:1280px;margin:auto;padding:18px 25px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 14px Manrope;letter-spacing:.09em}.brand small{display:block;color:var(--gold);font:700 9px "DM Sans";letter-spacing:.22em}.muted{color:var(--muted)}.gold{color:var(--gold)}
+button{border:0;cursor:pointer;border-radius:6px;font-weight:800}.btn{background:var(--gold);color:#111;padding:11px 16px}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.login{max-width:430px;margin:9vh auto;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.login h1{font:800 26px Manrope;margin:6px 0 8px}.label{display:block;font-size:11px;font-weight:800;margin:18px 0 7px;color:#d7d9de}input,select{width:100%;background:#0f1115;border:1px solid #3b404a;border-radius:6px;color:#fff;padding:12px}.error{color:#f0aaaa;margin-top:12px;min-height:20px;font-size:12px}
+#app{display:none}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:12px 0 22px}.heading h1{font:800 clamp(26px,4vw,38px)/1.1 Manrope;margin:0}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:16px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font:800 27px Manrope;margin-top:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.7fr);gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-head h2{font:800 16px Manrope;margin:0}.filter{max-width:190px;padding:9px;font-size:12px}
+.list{max-height:690px;overflow:auto}.request{width:100%;display:grid;grid-template-columns:1fr auto;gap:10px;padding:15px 17px;text-align:left;background:transparent;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0}.request:hover,.request.active{background:#22252c}.request strong{font:700 14px Manrope}.request small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.right{text-align:right}.price{color:var(--gold);font-weight:800}.pill{display:inline-flex;padding:4px 8px;border-radius:100px;background:#33333a;color:#eee;font-size:10px;font-weight:800;text-transform:capitalize}
+.detail{padding:18px;min-height:420px}.detail h3{font:800 20px Manrope;margin:0 0 5px}.detail-row{padding:12px 0;border-bottom:1px solid var(--line)}.detail-row small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.detail-row p{margin:4px 0 0;overflow-wrap:anywhere}.contact-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.status-line{display:flex;gap:9px;align-items:center;margin-top:20px}.status-line select{max-width:180px}.empty{padding:35px 18px;color:var(--muted);text-align:center}.notice{padding:10px 14px;background:#28251d;color:#e5d2a9;border-radius:6px;font-size:12px;margin:12px 0}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.list{max-height:460px}}
+@media(max-width:600px){.wrap{padding:15px}.top{padding:14px 15px}.stats{grid-template-columns:repeat(2,1fr)}.heading{align-items:flex-start}.stat{padding:12px}.stat strong{font-size:24px}.detail{min-height:unset}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="/owner">CLAYTON'S EXPRESS<small>OWNER DASHBOARD</small></a><div class="muted">Private business workspace</div></div></header>
+<main class="wrap">
+<section class="login" id="login">
+  <div class="gold" style="font-size:10px;font-weight:800;letter-spacing:.18em">OWNER ACCESS</div>
+  <h1>Sign in to your requests</h1>
+  <p class="muted">Use the dashboard password configured in your Render service environment.</p>
+  <form id="loginForm">
+    <label class="label" for="password">Dashboard password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn" style="width:100%;margin-top:17px" type="submit">SIGN IN</button>
+  </form>
+  <div class="error" id="loginError" role="status"></div>
+</section>
+<section id="app">
+  <div class="heading"><div><div class="gold" style="font-size:10px;font-weight:800;letter-spacing:.18em">CLAYTON'S EXPRESS</div><h1>Quote Requests</h1><div class="muted">Manage new inquiries, quotes, appointments, and completed work.</div></div><button class="btn ghost" id="logout">SIGN OUT</button></div>
+  <div class="notice">Customer contact details are private. Keep this dashboard password confidential and sign out on shared devices.</div>
+  <div class="stats">
+    <div class="stat"><span>Total requests</span><strong id="s-total">—</strong></div>
+    <div class="stat"><span>Received today</span><strong id="s-today">—</strong></div>
+    <div class="stat"><span>New</span><strong id="s-new">—</strong></div>
+    <div class="stat"><span>Reviewing</span><strong id="s-reviewing">—</strong></div>
+    <div class="stat"><span>Quoted</span><strong id="s-quoted">—</strong></div>
+    <div class="stat"><span>Scheduled / completed</span><strong id="s-done">—</strong></div>
+  </div>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><h2>Incoming requests</h2><select class="filter" id="filter"><option value="all">All requests</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="quoted">Quoted</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+      <div class="list" id="requestList"><div class="empty">Loading requests…</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Request details</h2><span class="muted" id="detailNumber">Select a request</span></div>
+      <div class="detail" id="detail"><div class="empty">Choose a request from the list to see customer details.</div></div>
+    </section>
+  </div>
+</section>
+</main>
+<script>
+const loginSection=document.getElementById("login");
+const appSection=document.getElementById("app");
+const list=document.getElementById("requestList");
+const detail=document.getElementById("detail");
+const filter=document.getElementById("filter");
+let requests=[];
+let selectedId=null;
+const statuses=["new","reviewing","quoted","scheduled","completed","cancelled"];
+const labels={new:"New",reviewing:"Reviewing",quoted:"Quoted",scheduled:"Scheduled",completed:"Completed",cancelled:"Cancelled"};
+function setText(id,value){document.getElementById(id).textContent=value??"—";}
+async function api(url,options={}){
+  const response=await fetch(url,{credentials:"same-origin",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+  const data=await response.json().catch(()=>({}));
+  if(response.status===401){showLogin();throw new Error("Please sign in again.");}
+  if(!response.ok)throw new Error(data.error||"The request could not be completed.");
+  return data;
+}
+function showLogin(){appSection.style.display="none";loginSection.style.display="block";}
+function showApp(){loginSection.style.display="none";appSection.style.display="block";}
+function formatDate(value){
+  if(!value)return "Not specified";
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?String(value):date.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+}
+function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function renderList(){
+  list.replaceChildren();
+  if(!requests.length){list.append(el("div","empty","No quote requests found for this filter."));return;}
+  for(const request of requests){
+    const button=el("button","request"+(request.id===selectedId?" active":""));
+    button.type="button";
+    const left=el("div");
+    left.append(el("strong", "", request.customer_name));
+    left.append(el("small","",request.request_number||"New request"));
+    left.append(el("small","",request.package_name+" · "+formatDate(request.created_at)));
+    const right=el("div","right");
+    right.append(el("div","price",request.package_price));
+    right.append(el("small","",labels[request.status]||request.status));
+    button.append(left,right);
+    button.addEventListener("click",()=>selectRequest(request.id));
+    list.append(button);
+  }
+}
+function selectRequest(id){
+  selectedId=id;
+  const request=requests.find(item=>item.id===id);
+  if(!request)return;
+  document.getElementById("detailNumber").textContent=request.request_number||"Request";
+  detail.replaceChildren();
+  detail.append(el("h3","",request.customer_name));
+  detail.append(el("div","muted",request.request_number+" · "+formatDate(request.created_at)));
+  const rows=[
+    ["Selected package",request.package_name+" — "+request.package_price],
+    ["Phone",request.phone],
+    ["Email",request.email],
+    ["Project address",request.project_address+", "+request.city+", "+request.zip_code],
+    ["Preferred date",formatDate(request.preferred_service_date)],
+    ["Preferred time",request.preferred_service_time||"Not specified"],
+    ["Rooms and furniture",request.rooms_and_furniture]
+  ];
+  for(const [label,value] of rows){
+    const row=el("div","detail-row");
+    row.append(el("small","",label),el("p","",value));
+    detail.append(row);
+  }
+  const actions=el("div","contact-actions");
+  const phone=el("a","btn","CALL CUSTOMER");phone.href="tel:"+String(request.phone).replace(/[^+\d]/g,"");
+  const email=el("a","btn ghost","EMAIL CUSTOMER");email.href="mailto:"+request.email;
+  actions.append(phone,email);detail.append(actions);
+  const statusLine=el("div","status-line");
+  statusLine.append(el("label","muted","Request status"));
+  const select=el("select");
+  select.setAttribute("aria-label","Update request status");
+  for(const status of statuses){const option=el("option","",labels[status]);option.value=status;if(status===request.status)option.selected=true;select.append(option);}
+  select.addEventListener("change",async()=>{
+    select.disabled=true;
+    try{await api("/api/admin/requests/"+request.id,{method:"PATCH",body:JSON.stringify({status:select.value})});await refresh();}
+    catch(error){alert(error.message);select.value=request.status;}
+    finally{select.disabled=false;}
+  });
+  statusLine.append(select);detail.append(statusLine);
+  renderList();
+}
+async function refresh(){
+  const [summary,data]=await Promise.all([api("/api/admin/summary"),api("/api/admin/requests?status="+encodeURIComponent(filter.value))]);
+  setText("s-total",summary.total);setText("s-today",summary.today);setText("s-new",summary.new);
+  setText("s-reviewing",summary.reviewing);setText("s-quoted",summary.quoted);
+  setText("s-done",Number(summary.scheduled||0)+Number(summary.completed||0));
+  requests=data.requests||[];
+  if(!requests.some(item=>item.id===selectedId))selectedId=requests[0]?.id??null;
+  renderList();
+  if(selectedId!==null)selectRequest(selectedId);
+  else{detail.replaceChildren(el("div","empty","Choose a request from the list to see customer details."));document.getElementById("detailNumber").textContent="Select a request";}
+}
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const error=document.getElementById("loginError");
+  error.textContent="";
+  try{
+    await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:document.getElementById("password").value})});
+    document.getElementById("password").value="";
+    showApp();await refresh();
+  }catch(err){error.textContent=err.message;}
+});
+document.getElementById("logout").addEventListener("click",async()=>{
+  try{await api("/api/admin/logout",{method:"POST",body:"{}"});}catch{}
+  showLogin();
+});
+filter.addEventListener("change",()=>refresh().catch(error=>alert(error.message)));
+async function boot(){
+  try{await api("/api/admin/summary");showApp();await refresh();}
+  catch{showLogin();}
+}
+boot();
+</script>
+</body>
+</html>

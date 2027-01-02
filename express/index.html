@@ -187,6 +187,13 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 @media(max-width:1240px){.brand-logo{width:260px;max-height:66px}}
 @media(max-width:860px){.brand-logo{width:225px;max-height:58px}.area-zones{grid-template-columns:1fr 1fr}.area-zone:last-child{grid-column:1/-1}}
 @media(max-width:560px){.brand-logo{width:190px;max-height:49px}.launch-strip{font-size:9px;letter-spacing:.07em;padding:8px 9px}.service-areas{padding:27px 0}.area-zones{grid-template-columns:1fr}.area-zone:last-child{grid-column:auto}.area-zone ul{columns:2}.service-areas-heading p{font-size:13px}}
+
+.luxury-brand-hero{background:radial-gradient(ellipse at 50% 0,#211a10 0,#08090b 72%);padding:20px 0 25px;border-bottom:1px solid #6f5323}
+.luxury-brand-hero .wrap{display:flex;flex-direction:column;align-items:center}
+.luxury-brand-art{display:block;width:min(100%,640px);height:auto;max-height:270px;object-fit:contain;filter:drop-shadow(0 12px 20px #0009)}
+.luxury-brand-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.luxury-brand-actions .btn{min-width:190px}
+@media(max-width:560px){.luxury-brand-hero{padding:15px 0 20px}.luxury-brand-art{width:100%;max-height:none}.luxury-brand-actions{gap:9px;margin-top:12px}.luxury-brand-actions .btn{min-width:0;height:45px;padding:0 17px;font-size:13px}}
 </style>
 <link rel="canonical" href="https://claytons-express-furniture-assembly.onrender.com/">
 <meta property="og:type" content="website">
@@ -240,17 +247,12 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 </header>
 <div class="launch-strip"><strong>Official opening: April 3, 2027</strong> · Advance quote requests are welcome for service dates on or after launch.</div>
 <main id="main">
- <section class="hero" aria-label="Furniture assembly made easy">
-  <img class="hero-photo" src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2200&q=88" alt="" fetchpriority="high">
-  <div class="wrap hero-inner">
-   <div class="hero-copy">
-    <div class="eyebrow">OPENING APRIL 3, 2027 <span aria-hidden="true">◆</span> 12 MARYLAND SERVICE AREAS</div>
-    <h1>FURNITURE ASSEMBLY<span>MADE EASY</span></h1>
-    <p>From bedrooms and home offices to larger home setups, request furniture assembly with clear package options and a written quote before work begins.</p>
-    <div class="hero-actions">
-     <a class="btn" href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3m-3 4h3m3-4h3m-3 4h3"/></svg>Request a Quote <span aria-hidden="true">→</span></a>
-     <a class="btn btn-outline" href="tel:+14438917777"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.32.56 3.58.56a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.26.2 2.46.56 3.58a1 1 0 01-.24 1.02L6.6 10.8z"/></svg>Call Now</a>
-    </div>
+ <section class="luxury-brand-hero" aria-label="Clayton's Express Furniture Assembly">
+  <div class="wrap">
+   <img id="luxuryLogoArt" class="luxury-brand-art" alt="Clayton's Express Furniture Assembly luxury logo with a roof emblem and clear CE monogram" width="480" height="200" decoding="async" fetchpriority="high">
+   <div class="luxury-brand-actions">
+    <a class="btn" href="quote.html">Request a Quote <span aria-hidden="true">→</span></a>
+    <a class="btn btn-outline" href="tel:+14438917777">Call 443-891-7777</a>
    </div>
   </div>
  </section>
@@ -371,6 +373,15 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 </main>
 <footer><div class="wrap footer-inner"><span class="footer-brand">CLAYTON’S EXPRESS · FURNITURE ASSEMBLY</span><span>Furniture Assembly Made Easy.</span><span>Opening April 3, 2027</span><a href="tel:+14438917777">443-891-7777</a><span>© <span id="year"></span> Clayton’s Express</span></div>
 <div class="wrap"><nav class="policy-links" aria-label="Customer policies"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Service Terms</a><a href="cancellation.html">Cancellation &amp; Rescheduling</a><a href="payments.html">Deposit &amp; Payment</a><a href="damage.html">Damage &amp; Existing Conditions</a></nav></div></footer>
+<script src="logo-data/part-1.js"></script>
+<script src="logo-data/part-2.js"></script>
+<script src="logo-data/part-3.js"></script>
+<script>
+const luxuryLogoArt=document.getElementById("luxuryLogoArt");
+if(luxuryLogoArt&&Array.isArray(window.CE_LOGO_PARTS)){
+ luxuryLogoArt.src="data:image/webp;base64,"+window.CE_LOGO_PARTS.join("");
+}
+</script>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.getElementById("menuToggle"),links=document.getElementById("navLinks");

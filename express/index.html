@@ -171,7 +171,6 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 
 .launch-strip{background:linear-gradient(90deg,#17130b,#2b2111,#17130b);border-bottom:1px solid #8b672a;text-align:center;padding:9px 14px;color:#f5d27e;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .launch-strip strong{color:#fff}
-.brand-logo{display:block;width:300px;max-width:100%;height:auto;max-height:72px;object-fit:contain}
 .service-areas{padding:38px 0 34px;border-top:1px solid #5a461f;border-bottom:1px solid #5a461f;background:radial-gradient(ellipse at 50% 0,#1b1914 0,#08090b 68%)}
 .service-areas-heading{max-width:800px;text-align:center;margin:0 auto 22px}
 .service-areas-eyebrow{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
@@ -184,16 +183,14 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 .area-zone li{break-inside:avoid}
 .area-note{max-width:860px;margin:17px auto 0;text-align:center;color:#bcb7aa;font-size:12px;line-height:1.5}
 .area-action{text-align:center;margin-top:18px}
-@media(max-width:1240px){.brand-logo{width:260px;max-height:66px}}
-@media(max-width:860px){.brand-logo{width:225px;max-height:58px}.area-zones{grid-template-columns:1fr 1fr}.area-zone:last-child{grid-column:1/-1}}
-@media(max-width:560px){.brand-logo{width:190px;max-height:49px}.launch-strip{font-size:9px;letter-spacing:.07em;padding:8px 9px}.service-areas{padding:27px 0}.area-zones{grid-template-columns:1fr}.area-zone:last-child{grid-column:auto}.area-zone ul{columns:2}.service-areas-heading p{font-size:13px}}
+@media(max-width:1240px){}
+@media(max-width:860px){.area-zones{grid-template-columns:1fr 1fr}.area-zone:last-child{grid-column:1/-1}}
+@media(max-width:560px){.launch-strip{font-size:9px;letter-spacing:.07em;padding:8px 9px}.service-areas{padding:27px 0}.area-zones{grid-template-columns:1fr}.area-zone:last-child{grid-column:auto}.area-zone ul{columns:2}.service-areas-heading p{font-size:13px}}
 
-.luxury-brand-hero{background:radial-gradient(ellipse at 50% 0,#211a10 0,#08090b 72%);padding:20px 0 25px;border-bottom:1px solid #6f5323}
-.luxury-brand-hero .wrap{display:flex;flex-direction:column;align-items:center}
-.luxury-brand-art{display:block;width:min(100%,640px);height:auto;max-height:270px;object-fit:contain;filter:drop-shadow(0 12px 20px #0009)}
-.luxury-brand-actions{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
-.luxury-brand-actions .btn{min-width:190px}
-@media(max-width:560px){.luxury-brand-hero{padding:15px 0 20px}.luxury-brand-art{width:100%;max-height:none}.luxury-brand-actions{gap:9px;margin-top:12px}.luxury-brand-actions .btn{min-width:0;height:45px;padding:0 17px;font-size:13px}}
+.brand-text{display:flex;flex-direction:column;justify-content:center;gap:5px;line-height:1}
+.brand-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.1vw,30px);font-weight:800;letter-spacing:.02em;color:#f3f0e9;white-space:nowrap}
+.brand-subtitle{font-family:"DM Sans",Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.28em;color:#d6aa54;white-space:nowrap}
+@media(max-width:560px){.brand-title{font-size:18px}.brand-subtitle{font-size:9px;letter-spacing:.2em}}
 </style>
 <link rel="canonical" href="https://claytons-express-furniture-assembly.onrender.com/">
 <meta property="og:type" content="website">
@@ -229,7 +226,7 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
  <div class="wrap nav">
-  <a class="brand" href="index.html" aria-label="Clayton's Express home"><img class="brand-logo" src="claytons-express-logo.svg" alt="Clayton's Express Furniture Assembly — Furniture Assembly Made Easy"></a>
+  <a class="brand" href="index.html" aria-label="Clayton's Express home"><span class="brand-text"><span class="brand-title">CLAYTON’S EXPRESS</span><span class="brand-subtitle">FURNITURE ASSEMBLY</span></span></a>
   <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <a class="active" href="index.html">Home</a>
    <a href="quote.html">Request a Quote</a>
@@ -247,12 +244,17 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 </header>
 <div class="launch-strip"><strong>Official opening: April 3, 2027</strong> · Advance quote requests are welcome for service dates on or after launch.</div>
 <main id="main">
- <section class="luxury-brand-hero" aria-label="Clayton's Express Furniture Assembly">
-  <div class="wrap">
-   <img id="luxuryLogoArt" class="luxury-brand-art" alt="Clayton's Express Furniture Assembly luxury logo with a roof emblem and clear CE monogram" width="480" height="200" decoding="async" fetchpriority="high">
-   <div class="luxury-brand-actions">
-    <a class="btn" href="quote.html">Request a Quote <span aria-hidden="true">→</span></a>
-    <a class="btn btn-outline" href="tel:+14438917777">Call 443-891-7777</a>
+ <section class="hero" aria-label="Furniture assembly made easy">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2200&q=88" alt="" fetchpriority="high">
+  <div class="wrap hero-inner">
+   <div class="hero-copy">
+    <div class="eyebrow">OPENING APRIL 3, 2027 <span aria-hidden="true">◆</span> 12 MARYLAND SERVICE AREAS</div>
+    <h1>FURNITURE ASSEMBLY<span>MADE EASY</span></h1>
+    <p>From bedrooms and home offices to larger home setups, request furniture assembly with clear package options and a written quote before work begins.</p>
+    <div class="hero-actions">
+     <a class="btn" href="quote.html">Request a Quote <span aria-hidden="true">→</span></a>
+     <a class="btn btn-outline" href="tel:+14438917777">Call 443-891-7777</a>
+    </div>
    </div>
   </div>
  </section>
@@ -373,15 +375,6 @@ footer{background:#050607;border-top:1px solid var(--gold);padding:13px 0;color:
 </main>
 <footer><div class="wrap footer-inner"><span class="footer-brand">CLAYTON’S EXPRESS · FURNITURE ASSEMBLY</span><span>Furniture Assembly Made Easy.</span><span>Opening April 3, 2027</span><a href="tel:+14438917777">443-891-7777</a><span>© <span id="year"></span> Clayton’s Express</span></div>
 <div class="wrap"><nav class="policy-links" aria-label="Customer policies"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Service Terms</a><a href="cancellation.html">Cancellation &amp; Rescheduling</a><a href="payments.html">Deposit &amp; Payment</a><a href="damage.html">Damage &amp; Existing Conditions</a></nav></div></footer>
-<script src="logo-data/part-1.js"></script>
-<script src="logo-data/part-2.js"></script>
-<script src="logo-data/part-3.js"></script>
-<script>
-const luxuryLogoArt=document.getElementById("luxuryLogoArt");
-if(luxuryLogoArt&&Array.isArray(window.CE_LOGO_PARTS)){
- luxuryLogoArt.src="data:image/webp;base64,"+window.CE_LOGO_PARTS.join("");
-}
-</script>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 const menu=document.getElementById("menuToggle"),links=document.getElementById("navLinks");

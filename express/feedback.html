@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Share your experience with Clayton's Express Furniture Assembly.">
+<title>Share Your Experience | Clayton's Express</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--black:#08090b;--panel:#141518;--gold:#d6a33a;--gold2:#f1c15c;--white:#f8f7f3;--muted:#b8b5ad;--line:#594522}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#211c12 0,#08090b 58%);color:var(--white);font:15px/1.6 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 36px));margin:auto}
+header{background:#050607;border-bottom:1px solid var(--gold)}.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:800 22px "Playfair Display",Georgia,serif;letter-spacing:.06em}.brand small{display:block;color:var(--gold2);font:800 10px "DM Sans";letter-spacing:.24em;margin-top:5px}.nav a:last-child{font-weight:800;color:var(--gold2);font-size:13px}
+main{padding:48px 0 70px}.intro{text-align:center;max-width:680px;margin:0 auto 26px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}.intro h1{font:800 clamp(34px,5vw,49px)/1.08 Manrope;letter-spacing:-.04em;margin:9px 0}.intro p{color:#d2cec4;margin:0}.panel{max-width:690px;margin:auto;padding:27px;background:linear-gradient(145deg,#191a1d,#0e0f11);border:1px solid #765a27;border-radius:13px;box-shadow:0 15px 45px #0008}
+.field{margin-bottom:17px}label,legend{display:block;font-size:12px;font-weight:800;color:#f0eee8;margin-bottom:7px}input[type=text],textarea{width:100%;padding:13px;border:1px solid #514a3b;border-radius:6px;background:#0a0b0d;color:#fff;font:14px "DM Sans"}textarea{min-height:160px;resize:vertical}input::placeholder,textarea::placeholder{color:#88857d}.hint{font-size:11px;color:#aaa69d;margin-top:5px}
+.rating{border:0;padding:0;margin:0 0 18px}.stars{display:flex;gap:8px;flex-wrap:wrap}.star-option{position:relative}.star-option input{position:absolute;opacity:0;pointer-events:none}.star-option label{display:flex;align-items:center;justify-content:center;width:50px;height:46px;margin:0;border:1px solid #62502e;border-radius:7px;background:#0d0e10;color:#77736b;font-size:26px;cursor:pointer;transition:.15s}.star-option input:checked+label,.star-option label:hover{color:var(--gold2);border-color:var(--gold2);background:#211a0d}.star-option input:focus-visible+label{outline:3px solid var(--gold2);outline-offset:3px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;padding:14px;border:1px solid #4c4028;border-radius:7px;background:#17140e}.consent input{margin-top:4px;accent-color:var(--gold2);width:17px;height:17px;flex:0 0 auto}.consent label{font-size:12px;line-height:1.5;font-weight:500;margin:0;color:#d8d4ca}.consent strong{color:var(--gold2)}
+.submit{width:100%;min-height:51px;border:0;border-radius:26px;background:linear-gradient(180deg,#f5ca69,#d89d2d);color:#111;font:800 13px "DM Sans";letter-spacing:.04em;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.privacy{font-size:11px;line-height:1.55;color:#aaa69d;margin:13px 0 0}.status{display:none;margin-top:16px;padding:15px;border:1px solid #806126;border-radius:7px;background:#201a0e;color:#f3e3bf;font-size:13px}.status.error{border-color:#8d4848;background:#241313;color:#f2caca}.back{text-align:center;margin-top:20px;color:var(--gold2);font-size:13px;text-decoration:underline;text-underline-offset:4px;display:block}
+footer{border-top:1px solid var(--gold);background:#050607;padding:22px 0;color:#c4c0b7;font-size:12px}.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot strong{font:800 13px "Playfair Display";color:white;letter-spacing:.08em}
+@media(max-width:560px){.nav{min-height:70px}.brand{font-size:17px}.brand small{font-size:8px}.nav a:last-child{font-size:11px}.panel{padding:19px}.star-option label{width:44px;height:42px;font-size:23px}main{padding:35px 0 50px}.foot{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">CLAYTON’S EXPRESS<small>FURNITURE ASSEMBLY</small></a><a href="index.html">BACK TO HOME ←</a></div></header>
+<main>
+<div class="wrap">
+<section class="intro"><div class="eyebrow">Your experience matters</div><h1>Share Your Experience</h1><p>Thank you for choosing Clayton’s Express. Tell us how your furniture assembly experience went. Your honest feedback helps us improve and helps future customers know what to expect.</p></section>
+<section class="panel" aria-label="Customer feedback form">
+<form id="reviewForm">
+<div class="field"><label for="displayName">How should we identify you? *</label><input id="displayName" name="displayName" type="text" maxlength="100" autocomplete="name" placeholder="Your name or initials" required><div class="hint">Use your name or initials. This is the name we will show if you give permission to publish.</div></div>
+<fieldset class="rating"><legend>Your rating *</legend><div class="stars">
+<div class="star-option"><input id="rating1" name="rating" type="radio" value="1" required><label for="rating1" aria-label="1 star">★</label></div>
+<div class="star-option"><input id="rating2" name="rating" type="radio" value="2"><label for="rating2" aria-label="2 stars">★</label></div>
+<div class="star-option"><input id="rating3" name="rating" type="radio" value="3"><label for="rating3" aria-label="3 stars">★</label></div>
+<div class="star-option"><input id="rating4" name="rating" type="radio" value="4"><label for="rating4" aria-label="4 stars">★</label></div>
+<div class="star-option"><input id="rating5" name="rating" type="radio" value="5"><label for="rating5" aria-label="5 stars">★</label></div>
+</div><div class="hint">Choose the rating that best reflects your experience.</div></fieldset>
+<div class="field"><label for="review">Tell us about your experience *</label><textarea id="review" name="review" minlength="20" maxlength="2500" placeholder="What did you have assembled? How was the service? What stood out to you?" required></textarea><div class="hint">Please write at least 20 characters. Honest feedback is welcome.</div></div>
+<div class="consent"><input id="allowPublication" name="allowPublication" type="checkbox"><label for="allowPublication">I give <strong>Clayton’s Express Furniture Assembly</strong> permission to display this review on its website using the name or initials I provided. I understand that my review will not be published unless the business approves it.</label></div>
+<div class="field" aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="submit" id="submitReview" type="submit">SUBMIT MY FEEDBACK →</button>
+<p class="privacy">Your submission goes directly to Clayton’s Express for private review. It does not open an email. Your feedback stays private unless you separately give permission for it to be published and the business approves it.</p>
+</form>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</section>
+<a class="back" href="index.html">← Return to Clayton’s Express</a>
+</div>
+</main>
+<footer><div class="wrap foot"><strong>CLAYTON’S EXPRESS · FURNITURE ASSEMBLY</strong><span>Furniture Assembly Made Easy.</span><a href="tel:+14438917777">443-891-7777</a></div></footer>
+<script>
+const API_BASE_URL="https://claytons-express-api.onrender.com";
+const form=document.getElementById("reviewForm");
+const statusBox=document.getElementById("status");
+const submitButton=document.getElementById("submitReview");
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ const data=new FormData(form);
+ const payload={
+  displayName:data.get("displayName"),
+  rating:Number(data.get("rating")),
+  review:data.get("review"),
+  allowPublication:data.get("allowPublication")==="on",
+  website:data.get("website")
+ };
+ statusBox.className="status";
+ statusBox.style.display="block";
+ statusBox.textContent="Sending your feedback securely…";
+ submitButton.disabled=true;
+ submitButton.textContent="SUBMITTING…";
+ try{
+  const response=await fetch(API_BASE_URL+"/api/reviews",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||"We could not submit your feedback. Please try again.");
+  form.reset();
+  statusBox.textContent="Thank you! Your feedback "+(result.referenceNumber?"("+result.referenceNumber+") ":"")+"has been received by Clayton’s Express. It will remain private unless you gave permission to publish it and the business approves it.";
+ }catch(error){
+  statusBox.className="status error";
+  statusBox.textContent=error.message||"We could not submit your feedback. Please call 443-891-7777 for help.";
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent="SUBMIT MY FEEDBACK →";
+ }
+});
+</script>
+</body>
+</html>

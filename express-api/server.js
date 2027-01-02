@@ -71,6 +71,13 @@ const requestLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: "Too many quote requests from this connection. Please call us instead." }
 });
+const reviewLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many feedback submissions from this connection. Please try again later." }
+});
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 8,
@@ -168,6 +175,21 @@ async function initializeDatabase() {
   `);
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_created_at_idx ON quote_requests (created_at DESC)");
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_status_idx ON quote_requests (status)");
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS customer_reviews (
+      id BIGSERIAL PRIMARY KEY,
+      reference_number TEXT UNIQUE,
+      display_name VARCHAR(100) NOT NULL,
+      rating SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+      review_text TEXT NOT NULL,
+      allow_publication BOOLEAN NOT NULL DEFAULT FALSE,
+      status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  await pool.query("CREATE INDEX IF NOT EXISTS customer_reviews_created_at_idx ON customer_reviews (created_at DESC)");
+  await pool.query("CREATE INDEX IF NOT EXISTS customer_reviews_status_idx ON customer_reviews (status)");
 }
 
 app.get("/api/health", async (_req, res) => {
@@ -229,6 +251,60 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
   } catch (error) {
     console.error("Quote request could not be saved:", error.message);
     res.status(500).json({ error: "We could not save your request. Please try again or call us." });
+  }
+});
+
+app.post("/api/reviews", reviewLimiter, async (req, res) => {
+  try {
+    // Honeypot field: bots are quietly accepted but not written to the database.
+    if (clean(req.body.website, 200)) {
+      return res.status(202).json({ ok: true });
+    }
+    const displayName = clean(req.body.displayName, 100);
+    const rating = Number(req.body.rating);
+    const reviewText = clean(req.body.review, 2500);
+    const allowPublication = req.body.allowPublication === true;
+
+    if (displayName.length < 2 || !Number.isInteger(rating) || rating < 1 || rating > 5 ||
+        reviewText.length < 20 || reviewText.length > 2500) {
+      return res.status(400).json({ error: "Please provide your name, a 1–5 star rating, and at least 20 characters of feedback." });
+    }
+
+    const inserted = await pool.query(
+      `INSERT INTO customer_reviews (display_name, rating, review_text, allow_publication)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, created_at`,
+      [displayName, rating, reviewText, allowPublication]
+    );
+    const row = inserted.rows[0];
+    const year = new Date(row.created_at).getFullYear();
+    const referenceNumber = `CE-REV-${year}-${String(row.id).padStart(6, "0")}`;
+    await pool.query("UPDATE customer_reviews SET reference_number = $1 WHERE id = $2", [referenceNumber, row.id]);
+
+    res.status(201).json({
+      ok: true,
+      referenceNumber,
+      message: "Thank you for sharing your experience. Your feedback has been sent to Clayton's Express for review. It will not appear publicly unless approved."
+    });
+  } catch (error) {
+    console.error("Customer feedback could not be saved:", error.message);
+    res.status(500).json({ error: "We could not save your feedback. Please try again." });
+  }
+});
+
+app.get("/api/reviews/public", async (_req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT reference_number, display_name, rating, review_text, created_at
+       FROM customer_reviews
+       WHERE status = 'approved' AND allow_publication = TRUE
+       ORDER BY created_at DESC
+       LIMIT 12`
+    );
+    res.json({ reviews: result.rows });
+  } catch (error) {
+    console.error("Published reviews could not be loaded:", error.message);
+    res.status(500).json({ error: "Published reviews are temporarily unavailable." });
   }
 });
 
@@ -322,6 +398,56 @@ app.patch("/api/admin/requests/:id", requireOwner, async (req, res) => {
   } catch (error) {
     console.error("Quote request update failed:", error.message);
     res.status(500).json({ error: "Could not update this request." });
+  }
+});
+
+app.get("/api/admin/reviews", requireOwner, async (req, res) => {
+  try {
+    const status = clean(req.query.status, 20);
+    const allowed = ["pending", "approved", "rejected"];
+    const params = [];
+    let where = "";
+    if (status && status !== "all") {
+      if (!allowed.includes(status)) return res.status(400).json({ error: "Unknown review status." });
+      params.push(status);
+      where = "WHERE status = $1";
+    }
+    const result = await pool.query(
+      `SELECT id, reference_number, display_name, rating, review_text, allow_publication,
+              status, created_at, updated_at
+       FROM customer_reviews ${where}
+       ORDER BY created_at DESC
+       LIMIT 300`,
+      params
+    );
+    res.json({ reviews: result.rows });
+  } catch (error) {
+    console.error("Dashboard reviews failed:", error.message);
+    res.status(500).json({ error: "Could not load customer feedback." });
+  }
+});
+
+app.patch("/api/admin/reviews/:id", requireOwner, async (req, res) => {
+  const id = Number(req.params.id);
+  const status = clean(req.body?.status, 20);
+  if (!Number.isSafeInteger(id) || id < 1 || !["approved", "rejected"].includes(status)) {
+    return res.status(400).json({ error: "Invalid review or status." });
+  }
+  try {
+    const result = await pool.query(
+      `UPDATE customer_reviews
+       SET status = $1, updated_at = NOW()
+       WHERE id = $2 AND ($1 <> 'approved' OR allow_publication = TRUE)
+       RETURNING id, reference_number, status`,
+      [status, id]
+    );
+    if (!result.rowCount) {
+      return res.status(409).json({ error: "This review was not found or the customer has not given permission to publish it." });
+    }
+    res.json({ ok: true, review: result.rows[0] });
+  } catch (error) {
+    console.error("Review update failed:", error.message);
+    res.status(500).json({ error: "Could not update this review." });
   }
 });
 

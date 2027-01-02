@@ -93,6 +93,7 @@ const PACKAGES = {
   house: { name: "Whole-Home Setup", price: "$3,000" }
 };
 const STATUSES = ["new", "reviewing", "quoted", "scheduled", "completed", "cancelled"];
+const PAYMENT_STATUSES = ["unpaid", "pending", "paid", "refunded"];
 const SERVICE_COUNTIES = new Set([
   "Baltimore County", "Baltimore City", "Howard County", "Carroll County",
   "Anne Arundel County", "Harford County", "Montgomery County", "Prince George's County",
@@ -175,6 +176,10 @@ async function initializeDatabase() {
       package_code VARCHAR(20) NOT NULL,
       package_name VARCHAR(80) NOT NULL,
       package_price VARCHAR(30) NOT NULL,
+      request_type VARCHAR(20) NOT NULL DEFAULT 'quote',
+      payment_status VARCHAR(20) NOT NULL DEFAULT 'unpaid',
+      paid_at TIMESTAMPTZ,
+      payment_reference VARCHAR(120),
       project_address VARCHAR(255) NOT NULL,
       city VARCHAR(120) NOT NULL,
       service_county VARCHAR(80),
@@ -191,11 +196,17 @@ async function initializeDatabase() {
     )
   `);
   await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS service_county VARCHAR(80)");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS request_type VARCHAR(20) NOT NULL DEFAULT 'quote'");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_status VARCHAR(20) NOT NULL DEFAULT 'unpaid'");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS paid_at TIMESTAMPTZ");
+  await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_reference VARCHAR(120)");
   await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_accepted BOOLEAN NOT NULL DEFAULT FALSE");
   await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMPTZ");
   await pool.query("ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS terms_version VARCHAR(30)");
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_created_at_idx ON quote_requests (created_at DESC)");
   await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_status_idx ON quote_requests (status)");
+  await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_payment_status_idx ON quote_requests (payment_status)");
+  await pool.query("CREATE INDEX IF NOT EXISTS quote_requests_request_type_idx ON quote_requests (request_type)");
   await pool.query(`
     CREATE TABLE IF NOT EXISTS customer_reviews (
       id BIGSERIAL PRIMARY KEY,
@@ -245,6 +256,7 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
     const preferredDate = preferredDateRaw ? validDate(preferredDateRaw) : null;
     const preferredTime = clean(req.body.time, 40);
     const details = clean(req.body.details, 4000);
+    const requestType = req.body.purchaseMode === true ? "package_order" : "quote";
 
     if (req.body?.termsAccepted !== true) {
       return res.status(400).json({ error: "Please review and accept the service policies before submitting your quote request." });
@@ -261,12 +273,12 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
 
     const inserted = await pool.query(
       `INSERT INTO quote_requests
-       (customer_name, phone, email, package_code, package_name, package_price,
+       (customer_name, phone, email, package_code, package_name, package_price, request_type,
         project_address, city, service_county, zip_code, preferred_service_date, preferred_service_time, rooms_and_furniture,
         terms_accepted, terms_accepted_at, terms_version)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,NOW(),$15)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,NOW(),$16)
        RETURNING id, created_at`,
-      [name, phone, email, packageCode, pack.name, pack.price, address, city, serviceCounty, zip, preferredDate, preferredTime || null, details, true, "2027-01-01"]
+      [name, phone, email, packageCode, pack.name, pack.price, requestType, address, city, serviceCounty, zip, preferredDate, preferredTime || null, details, true, "2027-01-02-full-prepay"]
     );
     const row = inserted.rows[0];
     const year = new Date(row.created_at).getFullYear();
@@ -275,7 +287,9 @@ app.post("/api/requests", requestLimiter, async (req, res) => {
     res.status(201).json({
       ok: true,
       requestNumber,
-      message: "Your quote request has been received. Clayton's Express will review it and contact you. Your preferred date is not confirmed."
+      message: requestType === "package_order"
+        ? "Your package order request has been received. No payment has been taken and no appointment is confirmed. Clayton's Express will review the details and send secure payment instructions. Full payment is required before the appointment is confirmed."
+        : "Your quote request has been received. Clayton's Express will review it and contact you. Your preferred date is not confirmed."
     });
   } catch (error) {
     console.error("Quote request could not be saved:", error.message);
@@ -400,7 +414,8 @@ app.get("/api/admin/requests", requireOwner, async (req, res) => {
     }
     const result = await pool.query(
       `SELECT id, request_number, customer_name, phone, email, package_code, package_name,
-              package_price, project_address, city, service_county, zip_code, preferred_service_date,
+              package_price, request_type, payment_status, paid_at, payment_reference,
+              project_address, city, service_county, zip_code, preferred_service_date,
               preferred_service_time, rooms_and_furniture, terms_accepted, terms_accepted_at, terms_version, status, created_at, updated_at
        FROM quote_requests ${where}
        ORDER BY created_at DESC

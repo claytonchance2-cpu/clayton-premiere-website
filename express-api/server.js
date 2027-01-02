@@ -431,16 +431,38 @@ app.get("/api/admin/requests", requireOwner, async (req, res) => {
 
 app.patch("/api/admin/requests/:id", requireOwner, async (req, res) => {
   const id = Number(req.params.id);
-  const status = clean(req.body?.status, 20);
-  if (!Number.isSafeInteger(id) || id < 1 || !STATUSES.includes(status)) {
-    return res.status(400).json({ error: "Invalid request or status." });
+  const hasStatus = Object.prototype.hasOwnProperty.call(req.body || {}, "status");
+  const hasPaymentStatus = Object.prototype.hasOwnProperty.call(req.body || {}, "paymentStatus");
+  const status = hasStatus ? clean(req.body.status, 20) : null;
+  const paymentStatus = hasPaymentStatus ? clean(req.body.paymentStatus, 20) : null;
+  const paymentReference = hasPaymentStatus ? clean(req.body.paymentReference, 120) : null;
+
+  if (!Number.isSafeInteger(id) || id < 1 || (!hasStatus && !hasPaymentStatus) ||
+      (hasStatus && !STATUSES.includes(status)) ||
+      (hasPaymentStatus && !PAYMENT_STATUSES.includes(paymentStatus))) {
+    return res.status(400).json({ error: "Invalid request, request status, or payment status." });
   }
+
   try {
-    const result = await pool.query(
-      "UPDATE quote_requests SET status = $1, updated_at = NOW() WHERE id = $2 RETURNING id, request_number, status",
-      [status, id]
+    const currentResult = await pool.query(
+      "SELECT status, payment_status FROM quote_requests WHERE id = $1",
+      [id]
     );
-    if (!result.rowCount) return res.status(404).json({ error: "Quote request not found." });
+    if (!currentResult.rowCount) return res.status(404).json({ error: "Quote request not found." });
+
+    const nextStatus = hasStatus ? status : currentResult.rows[0].status;
+    const nextPaymentStatus = hasPaymentStatus ? paymentStatus : currentResult.rows[0].payment_status;
+
+    if (["scheduled", "completed"].includes(nextStatus) && nextPaymentStatus !== "paid") {
+      return res.status(409).json({ error: "Payment must be verified and marked paid before an appointment can be scheduled or completed." });
+    }
+
+    const updateSql = "UPDATE quote_requests SET status = $1, payment_status = $2, " +
+      "paid_at = CASE WHEN $2 = 'paid' THEN COALESCE(paid_at, NOW()) ELSE paid_at END, " +
+      "payment_reference = CASE WHEN $3 IS NOT NULL AND $3 <> '' THEN $3 ELSE payment_reference END, " +
+      "updated_at = NOW() WHERE id = $4 " +
+      "RETURNING id, request_number, status, payment_status, paid_at, payment_reference";
+    const result = await pool.query(updateSql, [nextStatus, nextPaymentStatus, paymentReference, id]);
     res.json({ ok: true, request: result.rows[0] });
   } catch (error) {
     console.error("Quote request update failed:", error.message);
